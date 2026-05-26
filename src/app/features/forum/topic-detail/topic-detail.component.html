@@ -1,0 +1,353 @@
+@if (loading()) {
+    <div class="min-h-screen flex items-center justify-center pt-32">
+    <span class="icon animate-spin text-amber" style="font-size:48px">progress_activity</span>
+    </div>
+} @else if (!topic()) {
+    <div class="min-h-screen flex flex-col items-center justify-center pt-32 text-center p-6">
+    <span class="icon text-slate-200" style="font-size:80px;display:block;margin-bottom:20px">forum</span>
+    <h1 class="heading-display text-3xl text-nuit mb-4">Sujet introuvable</h1>
+    <a routerLink="/forum" class="btn btn-dark">Retour au forum</a>
+    </div>
+} @else {
+    <!-- HEADER TOPIC -->
+    <section class="pt-32 pb-10 bg-nuit relative overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-amber/8 rounded-full blur-3xl"></div>
+    </div>
+    <div class="container-mica relative z-10">
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-smt text-slate-400 mb-8 flex-wrap">
+        <a routerLink="/" class="hover:text-amber transition-colors">Accueil</a>
+        <span class="icon" style="font-size:16px">chevron_right</span>
+        <a routerLink="/forum" class="hover:text-amber transition-colors">Forum</a>
+        <span class="icon" style="font-size:16px">chevron_right</span>
+        @if (topic()!.category) {
+            <span class="text-slate-400">{{ topic()!.category.name }}</span>
+            <span class="icon" style="font-size:16px">chevron_right</span>
+        }
+        <span class="text-amber truncate max-w-xs">{{ topic()!.title }}</span>
+        </nav>
+
+        <div class="flex items-start gap-4">
+        <!-- Statut -->
+        <div class="flex-shrink-0 mt-1">
+            @if (topic()!.status === 'locked') {
+            <div class="w-10 h-10 bg-slate-600 rounded-xl flex items-center justify-center" title="Verrouillé">
+                <span class="icon text-slate-300" style="font-size:20px">lock</span>
+            </div>
+            } @else {
+            <div class="w-10 h-10 bg-amber/20 rounded-xl flex items-center justify-center">
+                <span class="icon text-amber" style="font-size:20px">forum</span>
+            </div>
+            }
+        </div>
+        <div class="flex-1 min-w-0">
+            <h1 class="heading-display text-3xl md:text-4xl text-white mb-3">{{ topic()!.title }}</h1>
+            <div class="flex flex-wrap items-center gap-4 text-smt text-slate-400">
+            <span class="flex items-center gap-1.5">
+                <span class="icon" style="font-size:16px">person</span>
+                {{ topic()!.author.firstName }} {{ topic()!.author.lastName }}
+            </span>
+            <span class="flex items-center gap-1.5">
+                <span class="icon" style="font-size:16px">calendar_today</span>
+                {{ topic()!.createdAt | date:'dd MMM yyyy' }}
+            </span>
+            <span class="flex items-center gap-1.5">
+                <span class="icon" style="font-size:16px">chat_bubble_outline</span>
+                {{ topic()!.replyCount }} réponse(s)
+            </span>
+            <span class="flex items-center gap-1.5">
+                <span class="icon" style="font-size:16px">visibility</span>
+                {{ topic()!.viewCount }} vue(s)
+            </span>
+            @if (topic()!.isPinned) {
+                <span class="px-3 py-1 bg-amber/20 text-amber text-sm font-bold rounded-full flex items-center gap-1">
+                <span class="icon" style="font-size:12px">push_pin</span> Épinglé
+                </span>
+            }
+            @if (topic()!.status === 'locked') {
+                <span class="px-3 py-1 bg-slate-600/50 text-slate-300 text-sm font-bold rounded-full flex items-center gap-1">
+                <span class="icon" style="font-size:12px">lock</span> Verrouillé
+                </span>
+            }
+            </div>
+        </div>
+        </div>
+
+        <!-- Dans la section header, après les stats, ajouter : -->
+        <div class="flex flex-wrap items-center gap-3 mt-6">
+        @if (auth.isLoggedIn()) {
+            <!-- Abonnement notifications -->
+            <button
+            (click)="toggleSubscribe()"
+            [disabled]="subscribing()"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl border text-smt font-bold transition-all"
+            [ngClass]="{
+                'bg-amber text-white border-amber': isSubscribed(),
+                'border-white/20 text-white/70 hover:border-amber hover:text-amber': !isSubscribed()
+            }"
+            >
+            @if (subscribing()) {
+                <span class="material-symbols-outlined animate-spin text-[16px]">progress_activity</span>
+            } @else {
+                <span class="material-symbols-outlined text-[16px]">
+                {{ isSubscribed() ? 'notifications_active' : 'notifications_none' }}
+                </span>
+            }
+
+            {{ isSubscribed() ? 'Abonné' : "S'abonner" }}
+            </button>
+
+            <!-- Supprimer son propre topic -->
+            @if (isMyTopic()) {
+            <button (click)="deleteTopic()"
+                class="flex items-center gap-2 px-4 py-2 bg-red-500/10 text-red-300 hover:bg-red-500/20 rounded-xl border border-red-500/20 text-smt font-bold transition-all">
+                <span class="icon" style="font-size:16px">delete</span>
+                Supprimer le sujet
+            </button>
+            }
+        }
+        </div>
+    </div>
+    </section>
+
+    <!-- POSTS -->
+    <section class="section bg-white">
+    <div class="container-mica max-w-4xl">
+
+        <!-- Post initial (contenu du topic) -->
+        <div class="bg-creme rounded-3xl border border-amber/15 p-8 mb-6">
+        <div class="flex items-start gap-5">
+            <div class="flex-shrink-0">
+            @if (topic()!.author.avatar) {
+                <img [src]="topic()!.author.avatar" [alt]="topic()!.author.firstName"
+                class="w-14 h-14 rounded-2xl object-cover" />
+            } @else {
+                <div class="w-14 h-14 rounded-2xl bg-amber/20 flex items-center justify-center">
+                <span class="icon text-amber" style="font-size:28px">person</span>
+                </div>
+            }
+            <div class="text-center mt-2">
+                <p class="text-sm font-bold text-nuit">{{ topic()!.author.firstName }}</p>
+                <span class="inline-block px-2 py-0.5 bg-amber/10 text-amber text-[10px] font-black rounded-full mt-0.5">Auteur</span>
+            </div>
+            </div>
+            <div class="flex-1 min-w-0">
+            <div class="prose-mica prose text-slate-700 max-w-none" [innerHTML]="topic()!.content"></div>
+            <p class="text-sm text-slate-400 mt-4">{{ topic()!.createdAt | date:'dd/MM/yyyy à HH:mm' }}</p>
+            </div>
+        </div>
+        </div>
+
+        <!-- Réponses -->
+        @if (postsLoading()) {
+        @for (i of [1,2,3]; track i) { <div class="skeleton h-32 rounded-2xl mb-4"></div> }
+        } @else {
+        @for (post of posts(); track post.id; let i = $index) {
+            <div class="bg-white rounded-2xl border border-slate-100 p-6 mb-4"
+                [class.opacity-60]="post.isHidden"
+                [id]="'post-'+post.id">
+
+            @if (post.isHidden) {
+                <div class="flex items-center gap-2 text-slate-400 text-smt italic">
+                <span class="icon" style="font-size:18px">visibility_off</span>
+                Ce message a été masqué par la modération.
+                </div>
+            } @else {
+                <div class="flex items-start gap-4">
+                <div class="flex-shrink-0">
+                    @if (post.author?.avatar) {
+                    <img [src]="post.author!.avatar" [alt]="post.author!.firstName"
+                        class="w-12 h-12 rounded-xl object-cover" />
+                    } @else {
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center">
+                        <span class="icon text-slate-400" style="font-size:24px">person</span>
+                    </div>
+                    }
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-3 mb-3 flex-wrap">
+                    @if (post.author) {
+                        <p class="font-bold text-nuit text-smt">{{ post.author.firstName }} {{ post.author.lastName }}</p>
+                    } @else {
+                        <p class="font-bold text-slate-400 text-smt italic">Utilisateur supprimé</p>
+                    }
+                    <span class="text-slate-300">·</span>
+                    <p class="text-sm text-slate-400">{{ post.createdAt | date:'dd/MM/yyyy à HH:mm' }}</p>
+                    @if (post.isEdited) {
+                        <span class="text-sm text-slate-300 italic">(modifié)</span>
+                    }
+                    <span class="ml-auto text-sm font-bold text-slate-400">#{{ i + 1 }}</span>
+                    </div>
+
+                    <!-- Citation si présente -->
+                    @if (post.quotedPost) {
+                    <div class="bg-slate-50 border-l-4 border-amber/40 pl-4 py-3 pr-3 rounded-r-xl mb-4 text-smt text-slate-500 italic">
+                        <p class="text-sm font-bold text-slate-400 mb-1">{{ post.quotedPost.author?.firstName }} a écrit :</p>
+                        <p class="line-clamp-3" [innerHTML]="post.quotedPost.content"></p>
+                    </div>
+                    }
+
+                    <div class="prose-mica prose-sm max-w-none text-slate-700" [innerHTML]="post.content"></div>
+
+                    <!-- Actions post -->
+                    <div class="flex items-center gap-3 mt-4 pt-4 border-t border-slate-50 flex-wrap">
+                    <!-- Like -->
+                    <button (click)="likePost(post)"
+                        class="flex items-center gap-1.5 text-sm font-bold transition-colors"
+                        [class.text-amber]="isLiked(post.id)"
+                        [class.text-slate-400]="!isLiked(post.id)">
+                        <span class="icon" [class.icon-filled]="isLiked(post.id)" style="font-size:16px">thumb_up</span>
+                        {{ post.likeCount }}
+                    </button>
+
+                    <!-- Citer -->
+                    @if (auth.isLoggedIn() && topic()!.status !== 'locked') {
+                        <button (click)="quotePost(post)"
+                        class="flex items-center gap-1.5 text-sm font-bold text-slate-400 hover:text-amber transition-colors">
+                        <span class="icon" style="font-size:16px">reply</span>
+                        Citer
+                        </button>
+                    }
+
+                    <!-- Modifier son propre post -->
+                    @if (isMyPost(post) && !post.isHidden) {
+                        <button (click)="startEdit(post)"
+                        class="flex items-center gap-1.5 text-sm font-bold text-slate-400 hover:text-nuit transition-colors">
+                        <span class="icon" style="font-size:16px">edit</span>
+                        Modifier
+                        </button>
+                    }
+
+                    <!-- Supprimer son propre post -->
+                    @if (isMyPost(post)) {
+                        <button (click)="deletePost(post.id)" [disabled]="deletingPostId() === post.id"
+                        class="flex items-center gap-1.5 text-sm font-bold text-slate-300 hover:text-red-400 transition-colors">
+                        @if (deletingPostId() === post.id) {
+                            <span class="icon animate-spin" style="font-size:16px">progress_activity</span>
+                        } @else {
+                            <span class="icon" style="font-size:16px">delete</span>
+                        }
+                        Supprimer
+                        </button>
+                    }
+
+                    <!-- Signaler -->
+                    @if (auth.isLoggedIn() && !isMyPost(post)) {
+                        <button (click)="reportPost(post.id)"
+                        class="flex items-center gap-1.5 text-sm font-bold text-slate-300 hover:text-red-400 transition-colors ml-auto">
+                        <span class="icon" style="font-size:16px">flag</span>
+                        Signaler
+                        </button>
+                    }
+                    </div>
+
+                    <!-- Zone édition inline du post -->
+                    @if (editingPostId() === post.id) {
+                    <div class="mt-4 border-t border-slate-100 pt-4">
+                        <textarea [(ngModel)]="editContent" rows="5"
+                        class="w-full px-4 py-3 border border-amber/30 rounded-xl text-smt resize-none focus:outline-none focus:ring-2 focus:ring-amber/30 bg-amber/5 mb-3">
+                        </textarea>
+                        <div class="flex gap-3">
+                        <button (click)="cancelEdit()" class="btn btn-ghost text-smt py-2 px-4">Annuler</button>
+                        <button (click)="saveEdit()" [disabled]="savingEdit()" class="btn btn-primary text-smt py-2 px-4">
+                            @if (savingEdit()) {
+                            <span class="icon animate-spin" style="font-size:16px">progress_activity</span>
+                            } @else {
+                            <span class="icon" style="font-size:16px">save</span>
+                            }
+                            Sauvegarder
+                        </button>
+                        </div>
+                    </div>
+                    }
+                </div>
+                </div>
+            }
+            </div>
+        }
+        }
+
+        <!-- Pagination posts -->
+        @if (postsTotalPages() > 1) {
+        <div class="flex items-center justify-center gap-2 my-8">
+            <button [disabled]="postsPage() <= 1" (click)="loadPosts(postsPage() - 1)"
+            class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 disabled:opacity-30 hover:bg-slate-50">
+            <span class="icon" style="font-size:20px">chevron_left</span>
+            </button>
+            <span class="text-smt text-slate-500 px-4">{{ postsPage() }} / {{ postsTotalPages() }}</span>
+            <button [disabled]="postsPage() >= postsTotalPages()" (click)="loadPosts(postsPage() + 1)"
+            class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 disabled:opacity-30 hover:bg-slate-50">
+            <span class="icon" style="font-size:20px">chevron_right</span>
+            </button>
+        </div>
+        }
+
+        <!-- FORMULAIRE DE RÉPONSE -->
+        @if (auth.isLoggedIn()) {
+        @if (topic()!.status === 'locked') {
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 text-center">
+            <span class="icon text-slate-300" style="font-size:40px;display:block;margin-bottom:10px">lock</span>
+            <p class="text-slate-400 font-medium">Ce sujet est verrouillé - les réponses sont désactivées.</p>
+            </div>
+        } @else {
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden mt-8">
+            <div class="flex items-center gap-3 px-6 py-4 border-b border-slate-100 bg-slate-50">
+                @if (quotedPost()) {
+                <span class="icon text-amber" style="font-size:20px">reply</span>
+                <p class="text-smt font-bold text-nuit">Réponse à {{ quotedPost()!.author.firstName }}</p>
+                <button (click)="quotedPost.set(null)" class="ml-auto text-slate-400 hover:text-nuit transition-colors">
+                    <span class="icon" style="font-size:18px">close</span>
+                </button>
+                } @else {
+                <span class="icon text-slate-400" style="font-size:20px">edit</span>
+                <p class="text-smt font-bold text-nuit">Votre réponse</p>
+                }
+            </div>
+
+            @if (quotedPost()) {
+                <div class="mx-6 mt-4 bg-slate-50 border-l-4 border-amber/40 pl-4 py-3 pr-3 rounded-r-xl text-smt text-slate-500 italic">
+                <p class="text-sm font-bold text-slate-400 mb-1">{{ quotedPost()!.author.firstName }} a écrit :</p>
+                <p class="line-clamp-2" [innerHTML]="quotedPost()!.content"></p>
+                </div>
+            }
+
+            <form [formGroup]="replyForm" (ngSubmit)="submitReply()" class="p-6">
+                <textarea formControlName="content" rows="5"
+                placeholder="Rédigez votre réponse..."
+                class="w-full px-4 py-3 border border-slate-200 rounded-xl text-smt resize-none focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all mb-4"></textarea>
+                <div class="flex items-center justify-between gap-4">
+                <p class="text-sm text-slate-400">
+                    Connecté en tant que <strong class="text-nuit">{{ auth.currentUser()?.firstName }}</strong>
+                </p>
+                <button type="submit" [disabled]="replyForm.invalid || submitting()"
+                    class="btn btn-primary disabled:opacity-50 disabled:cursor-not-allowed">
+                    @if (submitting()) {
+                    <span class="icon animate-spin" style="font-size:18px">progress_activity</span>
+                    } @else {
+                    <span class="icon" style="font-size:18px">send</span>
+                    }
+                    Publier la réponse
+                </button>
+                </div>
+            </form>
+            </div>
+        }
+        } @else {
+        <div class="bg-creme rounded-2xl border border-amber/20 p-8 text-center mt-8">
+            <span class="icon text-amber" style="font-size:40px;display:block;margin-bottom:10px">forum</span>
+            <p class="text-nuit font-bold mb-2">Participez à la discussion</p>
+            <p class="text-slate-500 text-smt mb-6">Connectez-vous ou créez un compte pour répondre.</p>
+            <div class="flex flex-wrap gap-3 justify-center">
+            <a [routerLink]="['/auth/connexion']"
+            [queryParams]="{redirect: '/forum/topic/'+slug}"
+            class="btn btn-dark text-smt">Se connecter</a>
+            <a [routerLink]="['/auth/inscription']"
+            [queryParams]="{redirect: '/forum/topic/'+slug}"
+            class="btn btn-primary text-smt">Créer un compte</a>
+            </div>
+        </div>
+        }
+    </div>
+    </section>
+}

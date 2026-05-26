@@ -1,0 +1,190 @@
+    <!-- ═══ HERO ═══════════════════════════════════════════ -->
+    <section class="pt-32 pb-20 bg-nuit relative overflow-hidden">
+      <div class="absolute inset-0">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-flamme/5 rounded-full blur-3xl"></div>
+      </div>
+      <div class="container-mica relative z-10">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="badge-mica mb-6 justify-center">Nos expertises</div>
+          <h1 class="heading-display text-4xl md:text-5xl text-white mb-6">
+            Des services conçus<br/>
+            <span class="text-gradient-amber">pour votre réussite</span>
+          </h1>
+          <p class="text-slate-300 text-lg leading-relaxed">
+            MICA propose un éventail complet de services de conseil et d'accompagnement,
+            spécialement conçus pour les entreprises et les institutions de microfinance.
+          </p>
+        </div>
+
+        <!-- Tabs hero -->
+        @if (!summaryLoading()) {
+          <div class="flex flex-wrap gap-4 justify-center items-center
+                  animate-[fadeUp_0.6s_0.3s_ease_forwards] opacity-0 mt-10">
+            @for (tab of availableTabs(); track tab.key) {
+              <button
+                (click)="setTab(tab.key)"
+                class="flex items-center gap-3 px-5 py-3 rounded-2xl border-2 transition-all duration-200 text-smt font-bold"
+                [ngClass]="{
+                    'border-amber bg-amber text-white': activeTab() === tab.key,
+                    'border-white/20 text-white/60 hover:border-white/50 hover:text-white': activeTab() !== tab.key
+                }"
+                >
+                <span class="icon text-[20px]">{{ tab.icon }}</span>
+
+                <div class="text-left">
+                    <p class="leading-none">{{ tab.label }}</p>
+                    <p class="text-sm font-normal opacity-70 mt-0.5">
+                    {{ tab.count }} services
+                    </p>
+                </div>
+                </button>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- ═══ INTRO DU TYPE ACTIF ══════════════════════════════ -->
+    @if (currentTabMeta()) {
+      <section class="bg-white border-b border-slate-100">
+        <div class="container-mica py-10">
+          <div reveal class="flex flex-col md:flex-row items-start gap-8">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
+                 [style.background]="currentTabMeta()!.bg">
+              <span class="icon" [style.color]="currentTabMeta()!.color" style="font-size:30px">
+                {{ currentTabMeta()!.icon }}
+              </span>
+            </div>
+            <div class="flex-1">
+              <h2 class="heading-display text-2xl text-nuit italic mb-2">{{ currentTabMeta()!.title }}</h2>
+              <p class="text-slate-500 leading-relaxed max-w-3xl">{{ currentTabMeta()!.description }}</p>
+              <!-- @if (activeTab() === 'microfinance') {
+                <div class="mt-4 flex flex-wrap gap-3">
+                  @for (badge of imfBadges; track badge) {
+                    <span class="px-3 py-1.5 bg-amber/10 text-amber text-sm font-black rounded-full border border-amber/20">
+                      {{ badge }}
+                    </span>
+                  }
+                </div>
+              } -->
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- ═══ LISTE DES SERVICES ═══════════════════════════════ -->
+    <section class="section bg-white">
+      <div class="container-mica">
+
+        @if (loading()) {
+          <div class="space-y-5">
+            @for (i of [1,2,3,4]; track i) {
+              <div class="skeleton rounded-3xl" style="height:140px"></div>
+            }
+          </div>
+        } @else if (currentServices().length === 0) {
+          <div class="text-center py-20 bg-slate-50 rounded-3xl">
+            <span class="icon text-slate-200 block mb-4" style="font-size:56px">business_center</span>
+            <p class="text-slate-400 font-medium">Aucun service dans cette catégorie</p>
+          </div>
+        } @else {
+          <div class="space-y-5">
+            @for (service of currentServices(); track service.id; let i = $index) {
+              <div reveal [revealDelay]="i * 60"
+                class="group grid grid-cols-1 lg:grid-cols-12 rounded-3xl border border-slate-100 overflow-hidden hover:border-amber/30 hover:shadow-xl transition-all duration-300 bg-white">
+
+                <!-- Numéro + Icône -->
+                <div class="lg:col-span-1 flex lg:flex-col items-center justify-center gap-4 lg:gap-3 p-6 lg:p-0"
+                     [style.background]="activeTab() === 'microfinance' ? 'rgba(230,138,0,0.04)' : 'rgba(27,38,59,0.03)'">
+                  <span class="text-3xl font-black text-slate-100 hidden lg:block leading-none" style="color: rgb(86 118 150);">
+                    {{ (i + 1).toString().padStart(2, '0') }}
+                  </span>
+                  <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
+                       [class.bg-nuit]="activeTab() === 'entreprise'"
+                       [class.bg-amber]="activeTab() === 'microfinance'"
+                       [class.bg-slate-700]="activeTab() === 'general' || activeTab() === 'untyped'">
+                    <span class="icon text-white" style="font-size:24px">
+                      {{ service.icon || defaultIcon() }}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Contenu principal -->
+                <div class="lg:col-span-8 p-7 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-slate-100">
+                  <h2 class="font-bold text-nuit text-xl mb-3 group-hover:text-amber transition-colors">
+                    {{ service.title }}
+                  </h2>
+                  <p class="text-slate-500 text-smt leading-relaxed mb-5 text-justify">{{ service.shortDescription }}</p>
+                  <!-- @if (service.benefits && service.benefits.length > 0) {
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      @for (b of service.benefits.slice(0, 4); track b) {
+                        <li class="flex items-start gap-2 text-sm text-slate-500">
+                          <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                                [class.bg-nuit]="activeTab() === 'entreprise'"
+                                [class.bg-amber]="activeTab() === 'microfinance'"
+                                [class.bg-slate-600]="activeTab() === 'general' || activeTab() === 'untyped'">
+                            <span class="icon text-white" style="font-size:11px">check</span>
+                          </span>
+                          {{ b }}
+                        </li>
+                      }
+                    </ul>
+                  } -->
+                </div>
+
+                <!-- CTA -->
+                <div class="lg:col-span-3 flex flex-col items-stretch justify-center p-6 border-t lg:border-t-0 lg:border-l border-slate-100 gap-3 bg-slate-50/50">
+                  <!-- <a [routerLink]="['/nos-services', service.slug]"
+                    class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-smt transition-all text-center"
+                    [class.bg-nuit]="activeTab() === 'entreprise' || activeTab() === 'untyped'"
+                    [class.bg-amber]="activeTab() === 'microfinance'"
+                    [class.bg-slate-700]="activeTab() === 'general'"
+                    style="color:white;text-decoration:none">
+                    En savoir plus
+                    <span class="icon group-hover:translate-x-1 transition-transform" style="font-size:18px">arrow_forward</span>
+                  </a> -->
+                  <a [routerLink]="['/contact']"
+                    [queryParams]="{ service: service.slug }"
+                    class="flex items-center justify-center gap-2 px-5 py-3 bg-white border border-slate-200 rounded-xl text-slate-600 font-bold text-smt hover:border-slate-300 hover:bg-slate-50 transition-all"
+                    style="text-decoration:none">
+                    <span class="icon" style="font-size:16px">mail</span>
+                    Demander un devis
+                  </a>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- ═══ CTA BAS DE PAGE ══════════════════════════════════ -->
+    <section class="section-sm"
+             [class.bg-nuit]="activeTab() === 'entreprise' || activeTab() === 'untyped'"
+             [class.bg-amber]="activeTab() === 'microfinance'"
+             [class.bg-slate-800]="activeTab() === 'general'"
+             style="position:relative;overflow:hidden">
+      <div class="absolute inset-0 opacity-5"
+           style="background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 40px);background-size:56px 56px"></div>
+      <div class="container-mica relative z-10" reveal>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+          <div>
+            <h2 class="heading-display text-3xl text-white mb-2">
+              Vous ne trouvez pas ce que vous cherchez ?
+            </h2>
+            <p class="text-white/70 max-w-xl">Nos experts élaborent des solutions sur mesure adaptées à vos besoins spécifiques.</p>
+          </div>
+          <a routerLink="/contact"
+            class="flex-shrink-0 flex items-center gap-3 px-8 py-4 bg-white font-black text-base rounded-2xl hover:bg-white/90 active:scale-[0.98] transition-all shadow-xl"
+            [class.text-nuit]="activeTab() === 'entreprise' || activeTab() === 'untyped'"
+            [class.text-amber]="activeTab() === 'microfinance'"
+            [class.text-slate-800]="activeTab() === 'general'"
+            style="text-decoration:none">
+            <span class="icon" style="font-size:22px">mail</span>
+            Parlons de votre projet
+          </a>
+        </div>
+      </div>
+    </section>

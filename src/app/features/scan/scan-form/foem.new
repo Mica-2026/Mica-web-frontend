@@ -1,0 +1,467 @@
+
+
+
+
+import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { ToastService } from '../../../core/services/toast.service';
+import { SCAN_CATALOG, DOMAINS } from '../../../core/data/scan-catalog';
+import { environment } from '../../../../environments/environment';
+
+type Phase = 'identification' | 'questions' | 'calculating';
+
+@Component({
+  selector: 'app-scan-form',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  template: `
+    <div class="min-h-screen bg-creme flex flex-col">
+
+      <!-- Progress bar globale -->
+      <div class="h-1 bg-slate-200 fixed top-20 left-0 right-0 z-40">
+        <div class="h-full bg-amber transition-all duration-500"
+             [style.width]="globalProgress() + '%'"></div>
+      </div>
+
+      @if (phase() === 'identification') {
+        <!-- ── PHASE 1 : IDENTIFICATION ────────────────── -->
+        <div class="flex-1 flex items-center justify-center p-6 pt-16">
+          <div class="w-full max-w-xl">
+
+            <!-- Header -->
+            <div class="text-center mb-10" style="margin-top: 2rem;">
+              <a href="/mica-scan" class="inline-flex items-center gap-2 text-slate-400 hover:text-amber transition-colors text-sm mb-6">
+                <span class="icon" style="font-size:16px">arrow_back</span>
+                Retour à l'accueil Scan IMF
+              </a>
+              <div class="w-16 h-16 bg-nuit rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-xl">
+                <span class="icon text-amber icon-filled" style="font-size:28px">business</span>
+              </div>
+              <h1 class="heading-display text-3xl text-nuit italic mb-2">Parlez-nous de votre IMF</h1>
+              <p class="text-slate-500 text-sm">Étape 1 sur 10 · Ces informations permettent de personnaliser votre rapport</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-8">
+              <form [formGroup]="idForm" (ngSubmit)="startQuestions()" class="space-y-5">
+
+                <div>
+                  <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">
+                    Nom de l'institution *
+                  </label>
+                  <input type="text" formControlName="imfName"
+                    placeholder="Ex : COOPEC Nord-Lomé"
+                    class="w-full px-4 py-4 border border-slate-200 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">
+                      Pays *
+                    </label>
+                    <select formControlName="pays"
+                      class="w-full px-4 py-4 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all appearance-none cursor-pointer">
+                      <option value="">Sélectionner...</option>
+                      @for (p of paysList; track p) {
+                        <option [value]="p">{{ p }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">
+                      Taille de l'IMF *
+                    </label>
+                    <select formControlName="imfSize"
+                      class="w-full px-4 py-4 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all appearance-none cursor-pointer">
+                      <option value="">Sélectionner...</option>
+                      <option value="small">Moins de 500 membres</option>
+                      <option value="medium">500 à 2 000 membres</option>
+                      <option value="large">Plus de 2 000 membres</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">
+                    Email de contact *
+                  </label>
+                  <div class="relative">
+                    <span class="icon absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" style="font-size:18px">email</span>
+                    <input type="email" formControlName="email"
+                      placeholder="direction@votre-imf.tg"
+                      class="w-full pl-11 pr-4 py-4 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all" />
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1 flex items-center gap-1">
+                    <span class="icon" style="font-size:13px">info</span>
+                    Votre rapport PDF sera envoyé à cette adresse
+                  </p>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">
+                    Votre nom <span class="font-normal normal-case tracking-normal text-slate-300">(optionnel)</span>
+                  </label>
+                  <input type="text" formControlName="respondentName"
+                    placeholder="Ex : Jean Kodjo - Directeur Général"
+                    class="w-full px-4 py-4 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all" />
+                </div>
+
+                <div class="flex items-start gap-3 p-4 bg-slate-50 rounded-xl">
+                  <span class="icon text-slate-400 flex-shrink-0" style="font-size:18px">lock</span>
+                  <p class="text-xs text-slate-500 leading-relaxed">
+                    Vos données sont confidentielles et utilisées uniquement pour générer votre rapport personnalisé. Aucune inscription ni paiement requis.
+                  </p>
+                </div>
+
+                <!-- Consentements -->
+                <div class="space-y-3">
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input type="checkbox" (change)="consentementAccepte.set(!consentementAccepte())"
+                      [checked]="consentementAccepte()"
+                      class="w-5 h-5 border-2 border-slate-300 rounded mt-0.5 cursor-pointer accent-amber" />
+                    <span class="text-xs text-slate-600 leading-relaxed">
+                      J'accepte la
+                      <a href="/politique-de-cookies" target="_blank" class="text-amber font-bold hover:underline">
+                        Politique de confidentialité
+                      </a>
+                      et les
+                      <a href="/cgu-forum" target="_blank" class="text-amber font-bold hover:underline">
+                        Conditions Générales d'Utilisation
+                      </a>
+                    </span>
+                  </label>
+                </div>
+
+                <button type="submit" [disabled]="idForm.invalid || submitting() || !consentementAccepte()"
+                  class="w-full py-4 bg-amber text-white font-black text-base rounded-xl hover:bg-amber/90 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3">
+                  @if (submitting()) {
+                    <span class="icon animate-spin" style="font-size:20px">progress_activity</span>
+                    Démarrage...
+                  } @else {
+                    <span class="icon" style="font-size:20px">play_arrow</span>
+                    Commencer l'évaluation
+                    <span class="icon" style="font-size:20px">arrow_forward</span>
+                  }
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (phase() === 'questions') {
+        <!-- ── PHASE 2 : QUESTIONS ─────────────────────── -->
+        <div class="flex-1 flex flex-col">
+
+          <!-- Header fixe -->
+          <div class="bg-white border-b border-slate-100 shadow-sm sticky top-20 z-30">
+            <div class="container-mica py-4">
+              <div class="flex items-center justify-between gap-4 flex-wrap">
+                <!-- Info domaine -->
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-nuit rounded-xl flex items-center justify-center">
+                    <span class="icon text-amber" style="font-size:18px">{{ currentDomain().icon }}</span>
+                  </div>
+                  <div>
+                    <p class="font-black text-nuit text-sm">{{ currentDomain().label }}</p>
+                    <p class="text-slate-400 text-xs">Domaine {{ currentDomainIndex() + 1 }}/8 · Question {{ currentQuestionInDomain() + 1 }}/{{ questionsInCurrentDomain().length }}</p>
+                  </div>
+                </div>
+
+                <!-- Score domaine courant -->
+                <!-- <div class="text-right">
+                  <p class="text-xs text-slate-400">Score accumulé</p>
+                  <p class="font-black text-nuit text-lg">{{ currentDomainScore() }} / {{ currentDomain()?.maxScore }}</p>
+                </div> -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Question -->
+          <div class="flex-1 flex items-center justify-center p-6">
+            <div class="w-full max-w-2xl">
+              @if (currentQuestion()) {
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden " style="margin-top: 5rem;">
+
+                  <!-- En-tête question -->
+                  <div class="p-8 pb-0">
+                    <!-- Badge critique -->
+                    @if (currentQuestion()!.critical) {
+                      <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-red-50 border border-red-200 rounded-lg mb-5">
+                        <span class="icon text-red-500" style="font-size:14px">warning</span>
+                        <span class="text-red-600 text-[10px] font-black uppercase tracking-wider">Question critique</span>
+                      </div>
+                    }
+
+                    <h2 class="font-bold text-nuit text-xl leading-relaxed mb-3">
+                      {{ currentQuestion()!.question }}
+                    </h2>
+
+                    <!-- Référence légale -->
+                    @if (currentQuestion()!.legalRef) {
+                      <button (click)="showLegalRef.set(!showLegalRef())"
+                        class="flex items-center gap-2 text-amber text-xs font-bold hover:underline mb-6">
+                        <span class="icon" style="font-size:14px">info</span>
+                        {{ currentQuestion()!.legalRef }}
+                      </button>
+                    }
+                  </div>
+
+                  <!-- Options de réponse -->
+                  <div class="p-8 pt-4 space-y-3">
+                    @for (option of currentQuestion()!.options; track option.label; let idx = $index) {
+                      <label
+                        class="flex items-start gap-4 p-5 rounded-2xl border-2 cursor-pointer transition-all duration-200 group"
+                        [class.border-nuit]="selectedAnswer() === option.score && selectedOptionIdx() === idx"
+                        [class.bg-nuit]="selectedAnswer() === option.score && selectedOptionIdx() === idx"
+                        [class.border-slate-200]="!(selectedAnswer() === option.score && selectedOptionIdx() === idx)"
+                        [class.hover:border-slate-300]="!(selectedAnswer() === option.score && selectedOptionIdx() === idx)"
+                        (click)="selectAnswer(option.score, idx)">
+
+                        <!-- Radio visuel -->
+                        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-all"
+                             [class.border-amber]="selectedAnswer() === option.score && selectedOptionIdx() === idx"
+                             [class.bg-amber]="selectedAnswer() === option.score && selectedOptionIdx() === idx"
+                             [class.border-slate-300]="!(selectedAnswer() === option.score && selectedOptionIdx() === idx)">
+                          @if (selectedAnswer() === option.score && selectedOptionIdx() === idx) {
+                            <span class="icon text-white" style="font-size:14px">check</span>
+                          }
+                        </div>
+
+                        <p class="text-sm leading-relaxed flex-1"
+                           [class.text-white]="selectedAnswer() === option.score && selectedOptionIdx() === idx"
+                           [class.text-slate-600]="!(selectedAnswer() === option.score && selectedOptionIdx() === idx)">
+                          {{ option.label }}
+                        </p>
+
+                        <!-- Badge score -->
+                        <!-- <span class="text-xs font-black flex-shrink-0 mt-0.5"
+                              [class.text-amber]="selectedAnswer() === option.score && selectedOptionIdx() === idx"
+                              [class.text-slate-300]="!(selectedAnswer() === option.score && selectedOptionIdx() === idx)">
+                          {{ option.score }} pt{{ option.score > 1 ? 's' : '' }}
+                        </span> -->
+                      </label>
+                    }
+                  </div>
+
+                  <!-- Navigation -->
+                  <div class="px-8 pb-8 flex flex-col items-center gap-6">
+                    @if (isLastQuestion()) {
+                      <p class="text-center text-slate-600 text-base font-semibold italic">
+                        Merci d'avoir répondu au questionnaire !
+                      </p>
+                    }
+                    <div class="flex items-center justify-between gap-4 w-full">
+                      <button (click)="goBack()"
+                        class="flex items-center gap-2 px-5 py-3 border border-slate-200 rounded-xl text-slate-500 font-bold text-sm hover:bg-slate-50 transition-all">
+                        <span class="icon" style="font-size:18px">arrow_back</span>
+                        Retour
+                      </button>
+
+                      <button (click)="goNext()" [disabled]="selectedAnswer() === null || submitting()"
+                        class="flex items-center gap-2 px-7 py-3 bg-amber text-white font-black text-sm rounded-xl hover:bg-amber/90 active:scale-[0.98] transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                        @if (submitting()) {
+                          <span class="icon animate-spin" style="font-size:18px">progress_activity</span>
+                        } @else if (isLastQuestion()) {
+                          <span class="icon" style="font-size:18px">analytics</span>
+                          Voir mes résultats
+                        } @else {
+                          Question suivante
+                          <span class="icon" style="font-size:18px">arrow_forward</span>
+                        }
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (phase() === 'calculating') {
+        <!-- ── PHASE 3 : CALCUL ───────────────────────── -->
+        <div class="flex-1 flex items-center justify-center p-6">
+          <div class="text-center">
+            <div class="relative w-28 h-28 mx-auto mb-10">
+              <div class="absolute inset-0 bg-amber/20 rounded-full animate-ping"></div>
+              <div class="relative w-28 h-28 bg-nuit rounded-3xl flex items-center justify-center shadow-2xl">
+                <span class="icon text-amber animate-spin icon-filled" style="font-size:48px">analytics</span>
+              </div>
+            </div>
+            <h2 class="heading-display text-3xl text-nuit italic mb-3">Analyse en cours...</h2>
+            <p class="text-slate-500 text-lg mb-2">L'outil de Scan IMF analyse vos {{ totalAnswered() }} réponses</p>
+            <p class="text-slate-400 text-sm">Génération de votre rapport PDF personnalisé</p>
+            <div class="flex items-center justify-center gap-2 mt-8">
+              @for (i of [0,1,2]; track i) {
+                <div class="w-2 h-2 bg-amber rounded-full animate-bounce"
+                     [style.animation-delay]="(i * 0.15) + 's'"></div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  `,
+})
+export class ScanFormComponent implements OnInit {
+  private fb     = inject(FormBuilder);
+  private http   = inject(HttpClient);
+  private router = inject(Router);
+  private toast  = inject(ToastService);
+
+  phase         = signal<Phase>('identification');
+  submitting    = signal(false);
+  showLegalRef  = signal(false);
+  consentementAccepte = signal(false);
+  sessionId     = signal<string | null>(null);
+
+  // Navigation questions
+  currentQuestionIdx   = signal(0);
+  selectedAnswer       = signal<number | null>(null);
+  selectedOptionIdx    = signal<number | null>(null);
+  answers              = signal<Record<string, { score: number; domaine: string }>>({});
+
+  paysList = ['Togo','Bénin','Burkina Faso','Côte d\'Ivoire','Guinée-Bissau','Mali','Niger','Sénégal'];
+
+  idForm = this.fb.group({
+    imfName:       ['', [Validators.required, Validators.minLength(2)]],
+    pays:          ['', Validators.required],
+    imfSize:       ['', Validators.required],
+    email:         ['', [Validators.required, Validators.email]],
+    respondentName:[''],
+  });
+
+  // Questions ordonnées
+  questions = SCAN_CATALOG;
+
+  currentQuestion = computed(() => this.questions[this.currentQuestionIdx()] ?? null);
+  isLastQuestion  = computed(() => this.currentQuestionIdx() === this.questions.length - 1);
+  totalAnswered   = computed(() => Object.keys(this.answers()).length);
+  globalProgress  = computed(() => {
+    if (this.phase() === 'identification') return 5;
+    if (this.phase() === 'calculating')   return 100;
+    return 10 + (this.currentQuestionIdx() / this.questions.length) * 88;
+  });
+
+  currentDomainIndex = computed(() => {
+    const q = this.currentQuestion();
+    if (!q) return 0;
+    return DOMAINS.findIndex(d => d.code === q.domain);
+  });
+
+  currentDomain = computed(() => DOMAINS[this.currentDomainIndex()] ?? null);
+
+  questionsInCurrentDomain = computed(() => {
+    const q = this.currentQuestion();
+    if (!q) return [];
+    return this.questions.filter(x => x.domain === q.domain);
+  });
+
+  currentQuestionInDomain = computed(() => {
+    const q    = this.currentQuestion();
+    const list = this.questionsInCurrentDomain();
+    return list.findIndex(x => x.id === q?.id);
+  });
+
+  currentDomainScore = computed(() => {
+    const q   = this.currentQuestion();
+    if (!q) return 0;
+    return Object.entries(this.answers())
+      .filter(([, v]) => v.domaine === q.domain)
+      .reduce((sum, [, v]) => sum + v.score, 0);
+  });
+
+  ngOnInit() {}
+
+  async startQuestions() {
+    if (this.idForm.invalid) return;
+    this.submitting.set(true);
+    const v = this.idForm.value;
+
+    this.http.post<{ id: string }>(`${environment.apiUrl}/scan/sessions`, {
+      imfName:       v.imfName,
+      pays:          v.pays,
+      email:         v.email,
+      respondentName:v.respondentName || undefined,
+      imfSize:       v.imfSize,
+    }).subscribe({
+      next: r => {
+        this.sessionId.set(r.id);
+        this.phase.set('questions');
+        this.submitting.set(false);
+      },
+      error: () => { this.toast.error('Erreur lors du démarrage'); this.submitting.set(false); },
+    });
+  }
+
+  selectAnswer(score: number, idx: number) {
+    this.selectedAnswer.set(score);
+    this.selectedOptionIdx.set(idx);
+  }
+
+  async goNext() {
+    if (this.selectedAnswer() === null || !this.sessionId()) return;
+    const q = this.currentQuestion()!;
+    this.submitting.set(true);
+
+    // Sauvegarder la réponse
+    this.http.post(`${environment.apiUrl}/scan/responses`, {
+      sessionId:   this.sessionId(),
+      questionId:  q.id,
+      domaineCode: q.domain,
+      score:       this.selectedAnswer(),
+    }).subscribe({
+      next: () => {
+        this.answers.update(a => ({
+          ...a,
+          [q.id]: { score: this.selectedAnswer()!, domaine: q.domain },
+        }));
+
+        if (this.isLastQuestion()) {
+          this.phase.set('calculating');
+          this.completeSession();
+        } else {
+          this.currentQuestionIdx.update(i => i + 1);
+          this.selectedAnswer.set(null);
+          this.selectedOptionIdx.set(null);
+          this.submitting.set(false);
+        }
+      },
+      error: () => { this.toast.error('Erreur lors de la sauvegarde'); this.submitting.set(false); },
+    });
+  }
+
+  goBack() {
+    if (this.currentQuestionIdx() === 0) {
+      this.phase.set('identification');
+    } else {
+      this.currentQuestionIdx.update(i => i - 1);
+      // Restaurer la réponse précédente
+      const prevQ = this.questions[this.currentQuestionIdx()];
+      const prev  = this.answers()[prevQ.id];
+      this.selectedAnswer.set(prev?.score ?? null);
+      this.selectedOptionIdx.set(null);
+    }
+  }
+
+  private completeSession() {
+    this.http.post<{ totalScore: number; level: string; percentage: number; pdfUrl: string }>(
+      `${environment.apiUrl}/scan/sessions/${this.sessionId()}/complete`, {}
+    ).subscribe({
+      next: () => {
+        // Petite pause pour l'animation de calcul, puis on redirige
+        setTimeout(() => {
+          this.router.navigate(['/mica-scan/resultats', this.sessionId()]);
+        }, 2000);
+      },
+      error: () => {
+        this.toast.error('Erreur lors du calcul - veuillez réessayer');
+        this.phase.set('questions');
+        this.submitting.set(false);
+      },
+    });
+  }
+}

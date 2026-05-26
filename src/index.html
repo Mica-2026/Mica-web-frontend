@@ -1,13 +1,297 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr" translate="no" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <title>MicaFrontend</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="/" />
+
+  <meta name="google-site-verification" content="nc6cigxJBci_XRsg_FXMTf_HjBesm4H9U3RTtp0-0oM" />
+
+    <!-- ═══════════════════════════════════════════════════════
+       IDENTITÉ DE BASE
+    ═══════════════════════════════════════════════════════ -->
+    <title>MICA Consult & Services - Conseil & Accompagnement</title>
+    <meta name="description" content="MICA Consult & Services accompagne les entreprises et institutions de microfinance dans leur croissance, transformation et conformité réglementaire. Basé à Lomé, Togo." />
+    <meta name="keywords" content="conseil entreprise Afrique, microfinance Togo, conformité, stratégie entreprise PME, conseil financier Lomé, BCEAO mise en conformité, audit financier Togo, transformation digitale Afrique, MICA Consult" />
+    <meta name="author" content="MICA Consult & Services" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="theme-color" content="#1B263B" />
+    <meta name="google" content="notranslate" />
+    <link rel="canonical" href="https://mica.tg/" />
+
+    <!-- ═══════════════════════════════════════════════════════
+        OPEN GRAPH (Facebook, LinkedIn, WhatsApp)
+    ═══════════════════════════════════════════════════════ -->
+    <meta property="og:type"         content="website" />
+    <meta property="og:site_name"    content="MICA Consult & Services" />
+    <meta property="og:locale"       content="fr_FR" />
+    <meta property="og:url"          content="https://mica.tg/" />
+    <meta property="og:title"        content="MICA Consult & Services - Conseil & Accompagnement" />
+    <meta property="og:description"  content="Conseil stratégique, gestion financière, conformité et accompagnement des PME et institutions de microfinance en Afrique de l'Ouest." />
+    <meta property="og:image"        content="https://mica.tg/assets/images/logo.jpeg" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="MICA Consult & Services - Conseil en Afrique" />
+
+    <!-- ═══════════════════════════════════════════════════════
+        TWITTER / X CARDS
+    ═══════════════════════════════════════════════════════ -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:site"        content="@MICAConsultTG" />
+    <meta name="twitter:title"       content="MICA Consult & Services" />
+    <meta name="twitter:description" content="Conseil stratégique et accompagnement des entreprises et IMF en Afrique de l'Ouest." />
+    <meta name="twitter:image"       content="https://mica.tg/assets/images/og-image.jpg" />
+
+    <!-- ═══════════════════════════════════════════════════════
+        SCHEMA.ORG JSON-LD - Entreprise locale
+    ═══════════════════════════════════════════════════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "MICA Consult & Services",
+      "alternateName": "MICA",
+      "description": "Cabinet de conseil en stratégie d'entreprise, gestion financière et accompagnement des institutions de microfinance",
+      "url": "https://mica.tg",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mica.tg/assets/images/logo.jpeg",
+        "width": 400,
+        "height": 400
+      },
+      "image": "https://mica.tg/assets/images/og-image.jpg",
+      "telephone": "+22870074343",
+      "email": "micaconsultservices@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Lomé",
+        "addressLocality": "Lomé",
+        "addressRegion": "Maritime",
+        "addressCountry": "TG",
+        "postalCode": "00228"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 6.1375,
+        "longitude": 1.2123
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "13:00"
+        }
+      ],
+      "areaServed": [
+        { "@type": "Country", "name": "Togo" },
+        { "@type": "Country", "name": "Bénin" },
+        { "@type": "Country", "name": "Sénégal" },
+        { "@type": "Country", "name": "Côte d'Ivoire" },
+        { "@type": "Country", "name": "Ghana" },
+        { "@type": "AdministrativeArea", "name": "Afrique de l'Ouest" }
+      ],
+      "serviceType": [
+        "Conseil en stratégie d'entreprise",
+        "Gestion financière",
+        "Conformité microfinance ",
+        "Audit financier",
+        "Formation en gestion d'entreprise",
+        "Transformation digitale"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services MICA",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Conseil en stratégie d'entreprise",
+              "description": "Diagnostic stratégique, définition de la vision et accompagnement opérationnel"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mise en conformité réglementaire IMF",
+              "description": "Accompagnement des institutions de microfinance dans la conformité à loi n° 2026-005 du 24 mars 2026"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Audit financier & diagnostic comptable",
+              "description": "Analyse des états financiers et recommandations d'amélioration"
+            }
+          }
+        ]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/mica-consult",
+        "https://www.youtube.com/@MICAConsult"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "MICA Consult & Services"
+      },
+      "foundingDate": "2025",
+      "numberOfEmployees": {
+        "@type": "QuantitativeValue",
+        "minValue": 10,
+        "maxValue": 50
+      },
+      "knowsAbout": [
+        "Microfinance", "BCEAO", "Conseil d'entreprise",
+        "Gestion financière", "Audit", "Afrique de l'Ouest"
+      ],
+      "priceRange": "$$"
+    }
+    </script>
+
+    <!-- ═══════════════════════════════════════════════════════
+        SCHEMA.ORG - Fil d'Ariane (BreadcrumbList)
+    ═══════════════════════════════════════════════════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil",      "item": "https://mica.tg/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://mica.tg/nos-services" },
+        { "@type": "ListItem", "position": 3, "name": "À Propos",     "item": "https://mica.tg/a-propos" },
+        { "@type": "ListItem", "position": 4, "name": "Actualités",   "item": "https://mica.tg/actualites" },
+        { "@type": "ListItem", "position": 5, "name": "Contact",      "item": "https://mica.tg/contact" }
+      ]
+    }
+    </script>
+
+    <!-- ═══════════════════════════════════════════════════════
+        SCHEMA.ORG - FAQ (pour apparaître dans les résultats)
+    ═══════════════════════════════════════════════════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que fait MICA Consult & Services ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MICA Consult & Services est un cabinet de conseil basé à Lomé, Togo, spécialisé dans l'accompagnement des entreprises (PME, PMI) et des institutions de microfinance (IMF) en Afrique de l'Ouest. Nos services incluent le conseil stratégique, la gestion financière, l'audit, la mise en conformité et la formation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MICA accompagne-t-il les institutions de microfinance ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. MICA intervient auprès des IMF de catégorie 1, 2 et 3 pour la mise en conformité avec la loi n° 2026-005 du 24 mars 2026, les instructions de la BCEAO, le dispositif LCB-FT, la gouvernance et le renouvellement d'agrément."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment contacter MICA Consult & Services ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous pouvez nous contacter via le formulaire sur notre site mica.tg/contact, par email à contact@mica.tg, ou directement sur WhatsApp. Nos bureaux sont situés à Lomé, Togo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MICA propose-t-il des formations ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, MICA propose des programmes de formation sur mesure via MICA Academy, en présentiel et en e-learning, destinés aux dirigeants, cadres et agents de crédit des entreprises et IMF."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- ═══════════════════════════════════════════════════════
+        SITEMAP & INDEXATION
+    ═══════════════════════════════════════════════════════ -->
+    <link rel="sitemap" type="application/xml" href="https://mica.tg/sitemap.xml" />
+
+    <!-- ═══════════════════════════════════════════════════════
+        FAVICON & APP ICONS
+    ═══════════════════════════════════════════════════════ -->
+    <link rel="icon" type="image/x-icon" href="assets/images/logo.ico" />
+    <link rel="icon"             type="image/png"    sizes="32x32"  href="/assets/icons/favicon-32x32.png" />
+    <link rel="icon"             type="image/png"    sizes="16x16"  href="/assets/icons/favicon-16x16.png" />
+    <link rel="apple-touch-icon"                     sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+
+    <link rel="manifest"         href="public/manifest.webmanifest" />
+    <meta name="msapplication-TileColor" content="#1B263B" />
+
+  <!-- SEO par défaut - surchargé dynamiquement par composant -->
+  <title>MICA Consult & Services - Conseil & Accompagnement en Afrique</title>
+  <meta name="description" content="MICA accompagne les organisations africaines dans leur transformation et croissance. Conseil, formation, accompagnement." />
+  <meta name="theme-color" content="#1B263B" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MICA Consult & Services" />
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <script src="https://www.google.com/recaptcha/api.js?render=6LcTmKssAAAAAE99ReIuKmdH1J8qghtxHccV5RPa"></script>
+
+  <!-- Tailwind CDN avec config MICA -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nuit:       '#1B263B',
+            amber:      '#E68A00',
+            creme:      '#FFF8F0',
+            flamme:     '#FF671F',
+            'amber-50': '#FFF8E7',
+            'amber-100':'#FEEBC8',
+          },
+          fontFamily: {
+            sans:    ['"Public Sans"', 'sans-serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          animation: {
+            'fade-up':    'fadeUp 0.6s ease forwards',
+            'fade-in':    'fadeIn 0.5s ease forwards',
+            'count-up':   'countUp 2s ease forwards',
+            'slide-right':'slideRight 0.5s ease forwards',
+          },
+          keyframes: {
+            fadeUp:    { '0%': { opacity:'0', transform:'translateY(32px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+            fadeIn:    { '0%': { opacity:'0' }, '100%': { opacity:'1' } },
+            slideRight:{ '0%': { opacity:'0', transform:'translateX(-32px)' }, '100%': { opacity:'1', transform:'translateX(0)' } },
+          },
+          backgroundImage: {
+            'hero-pattern': "url('/assets/images/hero-bg.jpg')",
+            'creme-grain':  "url('/assets/images/grain.png')",
+          },
+        },
+      },
+    };
+  </script>
+
 </head>
-<body>
+<body class="font-sans text-slate-800 antialiased bg-white">
   <app-root></app-root>
 </body>
 </html>

@@ -1,0 +1,193 @@
+<!-- HERO -->
+<section class="pt-32 pb-20 bg-nuit relative overflow-hidden">
+    <div class="absolute inset-0">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-amber/8 rounded-full blur-3xl"></div>
+    </div>
+    <div class="container-mica relative z-10">
+    <div class="max-w-2xl">
+        <div class="badge-mica mb-6">Actualités & Blog</div>
+        <h1 class="text-4xl md:text-5xl text-white mb-6">
+        Restez informé<br/>
+        <span class="text-gradient-amber">des actualités MICA</span>
+        </h1>
+        <p class="text-slate-300 text-lg">
+        Articles, analyses, actualités du secteur et retours d'expérience - notre regard sur le développement africain.
+        </p>
+    </div>
+    </div>
+</section>
+
+<!-- FILTRES + RECHERCHE -->
+<section class="bg-white border-b border-slate-100 sticky top-20 z-30 shadow-sm">
+    <div class="container-mica py-4">
+    <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+        <!-- Recherche -->
+        <div class="relative flex-1 max-w-sm">
+        <span class="icon absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" style="font-size:18px">search</span>
+        <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="onSearch()"
+            placeholder="Rechercher un article..."
+            class="w-full pl-11 pr-4 py-2.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all" />
+        </div>
+        <!-- Catégories -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button (click)="setCategory('')"
+            class="flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-all"
+            [class.bg-nuit]="activeCategory() === ''"
+            [class.text-white]="activeCategory() === ''"
+            [class.bg-slate-100]="activeCategory() !== ''"
+            [class.text-slate-500]="activeCategory() !== ''">
+            Tous
+        </button>
+        @for (cat of categories(); track cat.id) {
+            <button (click)="setCategory(cat.id)"
+            class="flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-all"
+            [class.bg-nuit]="activeCategory() === cat.id"
+            [class.text-white]="activeCategory() === cat.id"
+            [class.bg-slate-100]="activeCategory() !== cat.id"
+            [class.text-slate-500]="activeCategory() !== cat.id">
+            {{ cat.name }}
+            </button>
+        }
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="section bg-white">
+    <div class="container-mica">
+
+    @if (loading()) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (i of [1,2,3,4,5,6]; track i) { <div class="skeleton rounded-2xl" style="height:360px"></div> }
+        </div>
+    } @else if (articles().length === 0) {
+        <div class="text-center py-24">
+        <span class="icon text-slate-200" style="font-size:64px;display:block;margin-bottom:16px">article</span>
+        <h3 class="font-bold text-slate-400 text-lg mb-2">Aucun article trouvé</h3>
+        <p class="text-slate-300 text-smt mb-6">Essayez une autre recherche ou catégorie.</p>
+        <button (click)="resetFilters()" class="btn btn-ghost inline-flex">Réinitialiser</button>
+        </div>
+    } @else {
+        <!-- Article vedette (premier) -->
+        @if (currentPage() === 1 && !activeCategory() && !searchQuery) {
+        <a [routerLink]="['/actualites', articles()[0].slug]"
+            class="group grid grid-cols-1 lg:grid-cols-2 bg-creme rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 mb-10 block"
+            style="text-decoration:none" reveal>
+            <div class="relative h-72 lg:h-auto overflow-hidden">
+            @if (articles()[0].coverImage) {
+                <img [src]="articles()[0].coverImage" [alt]="articles()[0].title"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            } @else {
+                <div class="w-full h-full bg-gradient-to-br from-nuit to-amber/30 flex items-center justify-center">
+                    <img [src]="articles()[0].coverImage" [alt]="articles()[0].title"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <!-- <span class="icon text-white/20" style="font-size:100px">article</span> -->
+                </div>
+            }
+            @if (articles()[0].category) {
+                <div class="absolute top-5 left-5">
+                <span class="px-4 py-2 bg-amber text-white text-sm font-black uppercase rounded-full">
+                    {{ articles()[0].category!.name }}
+                </span>
+                </div>
+            }
+            </div>
+            <div class="p-10 flex flex-col justify-center">
+            <div class="badge-mica mb-4 inline-flex text-sm">Article vedette</div>
+            <p class="text-sm text-slate-400 font-medium mb-3 flex items-center gap-2">
+                <span class="icon" style="font-size:14px">calendar_today</span>
+                {{ articles()[0].publishedAt | date:'dd MMMM yyyy' }}
+            </p>
+            <h2 class="text-2xl font-bold text-nuit italic mb-4 group-hover:text-amber transition-colors leading-tight">
+                {{ articles()[0].title }}
+            </h2>
+            <p class="text-slate-500 leading-relaxed line-clamp-3 mb-6">{{ articles()[0].excerpt }}</p>
+            <div class="flex items-center gap-2 text-amber font-bold text-smt">
+                Lire l'article
+                <span class="icon group-hover:translate-x-2 transition-transform" style="font-size:18px">arrow_forward</span>
+            </div>
+            </div>
+        </a>
+        }
+
+        <!-- Grille articles -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (article of (currentPage()===1 && !activeCategory() && !searchQuery ? articles().slice(1) : articles()); track article.id; let i = $index) {
+            <a [routerLink]="['/actualites', article.slug]"
+            reveal [revealDelay]="(i % 3) * 80"
+            class="card-hover group block rounded-2xl overflow-hidden border border-slate-100 hover:border-amber/20 bg-white"
+            style="text-decoration:none">
+            <div class="relative h-52 overflow-hidden bg-slate-100">
+                @if (article.coverImage) {
+                <img [src]="article.coverImage" [alt]="article.coverImageAlt || article.title"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                } @else {
+                <div class="w-full h-full bg-gradient-to-br from-nuit/10 to-amber/10 flex items-center justify-center">
+                    <img [src]="article.coverImage" [alt]="article.coverImageAlt || article.title"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <!-- <span class="icon text-slate-200" style="font-size:48px">article</span> -->
+                </div>
+                }
+                @if (article.category) {
+                <div class="absolute top-3 left-3">
+                    <span class="px-3 py-1 bg-nuit/90 backdrop-blur text-white text-sm font-bold rounded-full">
+                    {{ article.category.name }}
+                    </span>
+                </div>
+                }
+            </div>
+            <div class="p-6">
+                <p class="text-sm text-slate-400 font-medium mb-3 flex items-center gap-2">
+                <span class="icon" style="font-size:14px">calendar_today</span>
+                {{ article.publishedAt | date:'dd MMM yyyy' }}
+                @if (article.author) {
+                    <span class="text-slate-300">·</span>
+                    {{ article.author.firstName }} {{ article.author.lastName }}
+                }
+                </p>
+                <h3 class="font-bold text-nuit text-base leading-tight mb-3 group-hover:text-amber transition-colors line-clamp-2">
+                {{ article.title }}
+                </h3>
+                <p class="text-slate-400 text-smt leading-relaxed line-clamp-2">{{ article.excerpt }}</p>
+                <div class="mt-5 flex items-center gap-2 text-amber text-sm font-bold">
+                Lire la suite
+                <span class="icon group-hover:translate-x-1 transition-transform" style="font-size:16px">arrow_forward</span>
+                </div>
+            </div>
+            </a>
+        }
+        </div>
+
+        <!-- Pagination -->
+        @if (totalPages() > 1) {
+        <div class="flex items-center justify-center gap-2 mt-12" reveal>
+            <button [disabled]="currentPage() <= 1" (click)="goToPage(currentPage() - 1)"
+            class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-30 transition-colors">
+            <span class="icon" style="font-size:20px">chevron_left</span>
+            </button>
+            @for (p of pageNumbers(); track p) {
+            @if (p === '...') {
+                <span class="w-10 h-10 flex items-center justify-center text-slate-400 text-smt">…</span>
+            } @else {
+                <button (click)="goToPage(+p)"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-smt font-bold transition-colors"
+                [class.bg-nuit]="p === currentPage()"
+                [class.text-white]="p === currentPage()"
+                [class.border]="p !== currentPage()"
+                [class.border-slate-200]="p !== currentPage()"
+                [class.text-slate-600]="p !== currentPage()"
+                [class.hover:bg-slate-50]="p !== currentPage()">
+                {{ p }}
+                </button>
+            }
+            }
+            <button [disabled]="currentPage() >= totalPages()" (click)="goToPage(currentPage() + 1)"
+            class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-30 transition-colors">
+            <span class="icon" style="font-size:20px">chevron_right</span>
+            </button>
+        </div>
+        }
+    }
+    </div>
+</section>

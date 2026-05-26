@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /*.json$
+Disallow: /*?*
+
+Sitemap: https://mica.tg/sitemap.xml
+
+User-agent: Googlebot
+Allow: /

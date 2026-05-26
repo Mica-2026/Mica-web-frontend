@@ -1,0 +1,80 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { SeoService } from '../../core/services/seo.service';
+import { RevealDirective } from '../../shared/animations/scroll-reveal.directive';
+import { CountUpDirective } from '../../shared/animations/countup.directive';
+
+@Component({
+  selector: 'app-about',
+  standalone: true,
+  imports: [CommonModule, RouterLink, RevealDirective],
+  templateUrl: './about.component.html',
+  styleUrl: './about.component.css',
+})
+export class AboutComponent implements OnInit {
+  private seo = inject(SeoService);
+
+  ngOnInit() {
+    this.seo.setPage({
+      title: 'À Propos',
+      description: 'Découvrez MICA Consult & Services - notre histoire, notre mission, notre équipe et nos valeurs au service du développement africain.',
+    });
+  }
+
+  heroValues = [
+    { emoji: '💡', label: 'Innovation' },
+    { emoji: '🤝', label: 'Proximité' },
+    { emoji: '🛡️', label: 'Intégrité' },
+    { emoji: '📈', label: 'Excellence' },
+    { emoji: '🌍', label: 'Impact' },
+  ];
+
+  mvv = [
+    {
+      title: 'Notre Mission',
+      icon: 'flag',
+      color: '#E68A00',
+      bg: 'rgba(230,138,0,0.08)',
+      content: 'Offrir aux entreprises et institutions des conseils personnalisés ainsi que des formations en stratégie, finance, gestion et conformité réglementaire, en vue d\'améliorer durablement leur rentabilité et leur gouvernance.',
+    },
+    {
+      title: 'Notre Vision',
+      icon: 'visibility',
+      color: '#1B263B',
+      bg: 'rgba(27,38,59,0.06)',
+      content: 'Devenir le cabinet de référence des PME/PMI en Afrique de l\'Ouest pour la transformation financière, stratégique et durable des entreprises, en combinant conseil expert, accompagnement personnalisé et innovation digitale.',
+    },
+    {
+      title: 'Nos Valeurs',
+      icon: 'diamond',
+      color: '#FF671F',
+      bg: 'rgba(255,103,31,0.08)',
+      content: 'Innovation, proximité, intégrité, excellence et impact africain. Ces cinq valeurs guident chacune de nos interventions et constituent le socle de notre relation avec chaque client.',
+    },
+  ];
+
+  stats = [
+    { value: 120, suffix: '+', label: 'Clients',      detail: 'organisations accompagnées' },
+    { value: 8,   suffix: '',  label: 'Pays',          detail: 'd\'intervention en Afrique' },
+    { value: 15,  suffix: '+', label: 'Années',        detail: 'd\'expertise cumulée' },
+    { value: 98,  suffix: '%', label: 'Satisfaction',  detail: 'taux moyen de satisfaction' },
+  ];
+
+  timeline = [
+    { year: '2025', title: 'Fondation de MICA',          description: 'Création de MICA Consult & Services à Lomé, Togo, avec une vision claire : accompagner les PME africaines.' },
+    { year: '2026', title: 'Lancement MICA Academy',      description: 'Création de l\'entité formation pour renforcer les capacités des professionnels africains.' },
+    // { year: '2026', title: 'Expansion régionale',         description: 'Extension des activités au Bénin, au Ghana et au Sénégal. Ouverture des premiers partenariats institutionnels.' },
+    // { year: '2016', title: 'Lancement MICA Academy',      description: 'Création de l\'entité formation pour renforcer les capacités des professionnels africains.' },
+    // { year: '2019', title: 'Certification internationale', description: 'Obtention de certifications qualité et partenariats avec des institutions internationales de référence.' },
+    // { year: '2023', title: 'Transformation digitale',     description: 'Lancement de la plateforme e-learning et digitalisation complète de l\'offre de services.' },
+    // { year: '2025', title: 'Cap 100+ clients',            description: 'Franchissement du cap symbolique de 100 clients actifs accompagnés sur le continent.' },
+  ];
+
+  team = [
+    { name: 'Dr. Koffi Amévigbé',  role: 'Directeur Général',        photo: null, linkedin: null, bio: 'Expert en stratégie et développement organisationnel, 20+ ans d\'expérience.' },
+    { name: 'Aïssa Traoré',         role: 'Directrice des Opérations', photo: null, linkedin: null, bio: 'Spécialiste en gestion de projets complexes et transformation organisationnelle.' },
+    { name: 'Serge Koumah',         role: 'Chef de Projet Senior',     photo: null, linkedin: null, bio: 'Expert en digitalisation et innovation pour les PME africaines.' },
+    { name: 'Fatou Diallo',         role: 'Responsable Formation',     photo: null, linkedin: null, bio: 'Ingénieure pédagogique, spécialiste en ingénierie de la formation professionnelle.' },
+  ];
+}

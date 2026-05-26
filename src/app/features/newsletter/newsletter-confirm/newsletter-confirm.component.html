@@ -1,0 +1,63 @@
+<div class="min-h-screen bg-creme flex items-center justify-center p-6 pt-28">
+    <div class="w-full max-w-lg text-center">
+
+    @if (loading()) {
+        <div class="bg-white rounded-3xl p-14 shadow-xl border border-slate-100">
+        <span class="icon animate-spin text-amber block mb-5" style="font-size:56px">progress_activity</span>
+        <p class="text-slate-500 font-medium text-lg">Confirmation en cours...</p>
+        </div>
+    } @else if (success()) {
+        <div class="bg-white rounded-3xl p-14 shadow-xl border border-slate-100">
+        <!-- Illustration succès -->
+        <div class="relative w-28 h-28 mx-auto mb-8">
+            <div class="absolute inset-0 bg-green-100 rounded-full animate-ping opacity-30"></div>
+            <div class="relative w-28 h-28 bg-green-100 rounded-full flex items-center justify-center">
+            <span class="icon text-green-500" style="font-size:56px">mark_email_read</span>
+            </div>
+        </div>
+        <div class="badge-mica bg-green-100 text-green-700 border-green-200 mb-5 inline-flex">
+            <span class="icon" style="font-size:14px">check_circle</span>
+            Abonnement confirmé
+        </div>
+        <h1 class="heading-display text-3xl text-nuit italic mb-3">Bienvenue dans la communauté !</h1>
+        <p class="text-slate-500 leading-relaxed mb-8 max-w-sm mx-auto">
+            Votre abonnement à la newsletter MICA est maintenant actif.
+            Vous recevrez nos actualités, formations et conseils directement dans votre boîte mail.
+        </p>
+        <!-- Ce que vous allez recevoir -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left">
+            @for (item of benefits; track item.label) {
+            <div class="p-4 bg-creme rounded-2xl border border-amber/15 text-center">
+                <span class="icon text-amber block mb-2" style="font-size:24px">{{ item.icon }}</span>
+                <p class="text-sm font-bold text-nuit">{{ item.label }}</p>
+            </div>
+            }
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a routerLink="/" class="btn btn-dark inline-flex">
+            <span class="icon" style="font-size:18px">home</span>
+            Retour à l'accueil
+            </a>
+            <a routerLink="/actualites" class="btn btn-primary inline-flex">
+            <span class="icon" style="font-size:18px">article</span>
+            Voir nos articles
+            </a>
+        </div>
+        </div>
+    } @else {
+        <div class="bg-white rounded-3xl p-14 shadow-xl border border-slate-100">
+        <div class="w-28 h-28 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-8">
+            <span class="icon text-red-400" style="font-size:56px">error</span>
+        </div>
+        <h1 class="heading-display text-3xl text-nuit italic mb-3">Lien invalide ou expiré</h1>
+        <p class="text-slate-500 leading-relaxed mb-8 max-w-sm mx-auto">
+            Ce lien de confirmation est invalide ou a expiré (validité : 48h).
+            Veuillez vous réinscrire depuis notre site.
+        </p>
+        <a routerLink="/" class="btn btn-dark inline-flex">
+            Retour à l'accueil
+        </a>
+        </div>
+    }
+    </div>
+</div>

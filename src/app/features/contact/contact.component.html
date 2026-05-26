@@ -1,0 +1,252 @@
+<!-- HERO -->
+<section class="pt-32 pb-20 bg-nuit relative overflow-hidden">
+    <div class="absolute inset-0">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-amber/8 rounded-full blur-3xl"></div>
+    </div>
+    <div class="container-mica relative z-10 text-center">
+    <div class="badge-mica mb-6 inline-flex">Contact</div>
+    <h1 class="heading-display text-4xl md:text-5xl text-white mb-6">
+        Votre projet <br/>
+        <span class="text-gradient-amber">commence ici.</span>
+    </h1>
+    <p class="text-slate-300 text-lg max-w-xl mx-auto">
+        Discutons de vos enjeux et voyons ensemble comment MICA Consult & Services peut transformer votre vision en résultats mesurables.
+    </p>
+    </div>
+</section>
+
+<!-- CONTENU -->
+<section class="section bg-white">
+    <div class="container-mica">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <!-- FORMULAIRE -->
+        <div class="lg:col-span-2" reveal>
+        @if (!success()) {
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-8 md:p-10">
+            <h2 class="text-2xl font-bold text-nuit italic mb-2">Envoyez-nous un message</h2>
+            <p class="text-slate-400 text-smt mb-8">Nous vous répondons sous 48 heures ouvrées.</p>
+
+            <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-2">Prénom *</label>
+                    <input type="text" formControlName="firstName" placeholder="Kofi"
+                    class="w-full px-4 py-3.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all"
+                    [class.border-red-300]="isInvalid('firstName')" />
+                </div>
+                <div>
+                    <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-2">Nom *</label>
+                    <input type="text" formControlName="lastName" placeholder="Mensah"
+                    class="w-full px-4 py-3.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all"
+                    [class.border-red-300]="isInvalid('lastName')" />
+                </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-2">Email *</label>
+                    <div class="relative">
+                    <span class="icon absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" style="font-size:18px">mail</span>
+                    <input type="email" formControlName="email" placeholder="vous@exemple.com"
+                        class="w-full pl-11 pr-4 py-3.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all"
+                        [class.border-red-300]="isInvalid('email')" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-2">Téléphone</label>
+                    <div class="relative">
+                    <span class="icon absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" style="font-size:18px">phone</span>
+                    <input type="tel" formControlName="phone" placeholder="+228 90 00 00 00"
+                        class="w-full pl-11 pr-4 py-3.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all" />
+                    </div>
+                </div>
+                </div>
+
+                <div>
+                <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-2">Objet *</label>
+                
+                <!-- Si un service a été prédéfini, afficher un input texte -->
+                @if (prefilledSubject()) {
+                    <input type="text" formControlName="subject"
+                        class="w-full px-4 py-3.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all bg-amber/5"
+                        [class.border-red-300]="isInvalid('subject')" />
+                    <p class="text-xs text-slate-400 mt-2 flex items-center gap-1">
+                        <span class="icon" style="font-size:14px">info</span>
+                        Le sujet a été pré-rempli à partir du service sélectionné. Vous pouvez le modifier.
+                    </p>
+                } @else {
+                    <!-- Sinon, afficher le select standard -->
+                    <select formControlName="subject"
+                        class="w-full px-4 py-3.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all bg-white appearance-none cursor-pointer"
+                        [class.border-red-300]="isInvalid('subject')">
+                        <option value="">Choisissez un objet...</option>
+                        <option value="Conseil & accompagnement">Conseil & accompagnement</option>
+                        <option value="Formation">Formation</option>
+                        <option value="Partenariat">Partenariat</option>
+                        <option value="Demande de devis">Demande de devis</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                }
+                </div>
+
+                <div>
+                <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-2">Message *</label>
+                <textarea formControlName="message" rows="6"
+                    placeholder="Décrivez votre projet, vos besoins ou votre question..."
+                    class="w-full px-4 py-3.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all resize-none"
+                    [class.border-red-300]="isInvalid('message')"></textarea>
+                <p class="text-sm text-slate-400 mt-1 text-right">
+                    {{ form.get('message')?.value?.length ?? 0 }}/5000
+                </p>
+                </div>
+
+                <input type="hidden" formControlName="captchaToken" />
+
+                <button type="submit" [disabled]="form.invalid || loading()"
+                class="w-full py-4 bg-amber text-white font-black rounded-xl hover:bg-amber/90 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 text-base">
+                @if (loading()) {
+                    <span class="icon animate-spin" style="font-size:22px">progress_activity</span>
+                    Envoi en cours...
+                } @else {
+                    <span class="icon" style="font-size:22px">send</span>
+                    Envoyer le message
+                }
+                </button>
+
+                <p class="text-sm text-slate-400 text-center">
+                    Ce site est protégé par reCAPTCHA -
+                    <a href="https://policies.google.com/privacy" target="_blank" class="text-amber hover:underline">Confidentialité</a>
+                    et
+                    <a href="https://policies.google.com/terms" target="_blank" class="text-amber hover:underline">Conditions</a> Google.
+                </p>
+
+                <p class="text-sm text-slate-400 text-center">
+                En soumettant ce formulaire, vous acceptez notre
+                <a routerLink="/mentions-legales" class="text-amber hover:underline">politique de confidentialité</a>.
+                </p>
+            </form>
+            </div>
+        } @else {
+            <!-- Succès -->
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-12 text-center">
+            <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="icon text-green-500" style="font-size:48px">check_circle</span>
+            </div>
+            <h2 class="text-3xl font-black text-nuit italic mb-3">Message envoyé !</h2>
+            <p class="text-slate-500 leading-relaxed mb-8 max-w-sm mx-auto">
+                Merci pour votre message. Notre équipe vous répondra dans les 48 heures ouvrées.
+            </p>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <button (click)="success.set(false)" class="btn btn-ghost">
+                Envoyer un autre message
+                </button>
+                <a routerLink="/" class="btn btn-dark">Retour à l'accueil</a>
+            </div>
+            </div>
+        }
+        </div>
+
+        <!-- SIDEBAR INFOS -->
+        <div class="space-y-6" reveal>
+        <!-- Coordonnées -->
+        <div class="bg-nuit rounded-3xl p-8 text-white">
+            <h3 class="font-bold text-white text-lg mb-6">Nos coordonnées</h3>
+            <ul class="space-y-5">
+            @if (settings()?.footer_address) {
+                <li class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-amber/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span class="icon text-amber" style="font-size:20px">location_on</span>
+                </div>
+                <div>
+                    <p class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-1">Adresse</p>
+                    <p class="text-slate-200 text-smt">{{ settings()!.footer_address }}</p>
+                </div>
+                </li>
+            }
+            @if (settings()?.footer_phone) {
+                <li>
+                <a [href]="'tel:'+settings()!.footer_phone" class="flex items-start gap-4 hover:opacity-80 transition-opacity">
+                    <div class="w-10 h-10 bg-amber/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span class="icon text-amber" style="font-size:20px">phone</span>
+                    </div>
+                    <div>
+                    <p class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-1">Téléphone</p>
+                    <p class="text-slate-200 text-smt">{{ settings()!.footer_phone }}</p>
+                    </div>
+                </a>
+                </li>
+            }
+            @if (settings()?.footer_email) {
+                <li>
+                <a [href]="'mailto:'+settings()!.footer_email" class="flex items-start gap-4 hover:opacity-80 transition-opacity">
+                    <div class="w-10 h-10 bg-amber/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span class="icon text-amber" style="font-size:20px">mail</span>
+                    </div>
+                    <div>
+                    <p class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-1">Email</p>
+                    <p class="text-slate-200 text-smt">{{ settings()!.footer_email }}</p>
+                    </div>
+                </a>
+                </li>
+            }
+            @if (settings()?.whatsapp_number) {
+                <li>
+                <a [href]="getWhatsappLink()" target="_blank"
+                    class="flex items-start gap-4 hover:opacity-80 transition-opacity">
+                    <div class="w-10 h-10 bg-green-500/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <!-- <span class="text-green-400 font-black text-lg">WA</span> -->
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+
+                    </div>
+                    <div>
+                    <p class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-1">WhatsApp</p>
+                    <p class="text-slate-200 text-smt">{{ settings()!.whatsapp_number }}</p>
+                    </div>
+                </a>
+                </li>
+            }
+            </ul>
+        </div>
+
+        <!-- Horaires -->
+        <div class="bg-creme rounded-3xl p-8 border border-amber/15">
+            <h3 class="font-bold text-nuit text-base mb-5 flex items-center gap-2">
+            <span class="icon text-amber" style="font-size:20px">schedule</span>
+            Disponibilité
+            </h3>
+            <ul class="space-y-3 text-smt">
+            <li class="flex justify-between">
+                <span class="text-slate-500">Lundi – Vendredi</span>
+                <span class="font-bold text-nuit">8h – 18h</span>
+            </li>
+            <li class="flex justify-between">
+                <span class="text-slate-500">Samedi</span>
+                <span class="font-bold text-nuit">9h – 13h</span>
+            </li>
+            <li class="flex justify-between">
+                <span class="text-slate-500">Dimanche</span>
+                <span class="text-slate-400">Fermé</span>
+            </li>
+            </ul>
+            <div class="mt-5 pt-5 border-t border-amber/15">
+            <p class="text-sm text-slate-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                Réponse sous 48h ouvrées garantie
+            </p>
+            </div>
+        </div>
+
+        <!-- Carte OpenStreetMap -->
+        <div class="bg-slate-100 rounded-3xl overflow-hidden" style="height:240px">
+            <iframe
+                src="https://www.google.com/maps?q=6.1692437,1.2239845&hl=fr&z=17&output=embed"
+                class="w-full h-full border-none"
+                loading="lazy"
+                title="Carte localisation MICA">
+            </iframe>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>

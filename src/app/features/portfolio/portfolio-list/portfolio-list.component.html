@@ -1,0 +1,132 @@
+<!-- HERO -->
+<section class="pt-32 pb-20 bg-nuit relative overflow-hidden">
+    <div class="absolute inset-0">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-amber/8 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-flamme/5 rounded-full blur-3xl"></div>
+    </div>
+    <div class="container-mica relative z-10 text-center">
+    <div class="badge-mica mb-6 inline-flex">Portfolio</div>
+    <h1 class="heading-display text-4xl md:text-5xl text-white mb-6">
+        Nos réalisations,<br/>
+        <span class="text-gradient-amber">notre fierté</span>
+    </h1>
+    <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+        Chaque projet représente une histoire de transformation, de croissance et d'impact.
+        Découvrez comment nous avons accompagné nos clients vers le succès.
+    </p>
+    </div>
+</section>
+
+<!-- FILTRES -->
+<section class="sticky top-20 z-30 bg-white border-b border-slate-100 shadow-sm">
+    <div class="container-mica py-4">
+    <div class="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
+        <span class="text-sm font-black text-slate-400 uppercase tracking-widest flex-shrink-0">Filtrer :</span>
+        <button (click)="setFilter('')"
+        class="flex-shrink-0 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider transition-all"
+        [class.bg-nuit]="activeFilter() === ''"
+        [class.text-white]="activeFilter() === ''"
+        [class.bg-slate-100]="activeFilter() !== ''"
+        [class.text-slate-500]="activeFilter() !== ''">
+        Tous
+        </button>
+        @for (sector of sectors(); track sector) {
+        <button (click)="setFilter(sector)"
+            class="flex-shrink-0 px-5 py-2 rounded-full text-sm font-black uppercase tracking-wider transition-all"
+            [class.bg-nuit]="activeFilter() === sector"
+            [class.text-white]="activeFilter() === sector"
+            [class.bg-slate-100]="activeFilter() !== sector"
+            [class.text-slate-500]="activeFilter() !== sector">
+            {{ sector }}
+        </button>
+        }
+    </div>
+    </div>
+</section>
+
+<!-- GRILLE PORTFOLIO -->
+<section class="section bg-white">
+    <div class="container-mica">
+    @if (loading()) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (i of [1,2,3,4,5,6]; track i) { <div class="skeleton rounded-3xl" style="height:320px"></div> }
+        </div>
+    } @else if (filtered().length === 0) {
+        <div class="text-center py-24">
+        <span class="icon text-slate-200" style="font-size:64px;display:block;margin-bottom:16px">work_history</span>
+        <p class="text-slate-400 font-medium">Aucune réalisation dans ce secteur.</p>
+        <button (click)="setFilter('')" class="btn btn-ghost mt-4 inline-flex">Voir tout</button>
+        </div>
+    } @else {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+        @for (project of filtered(); track project.id; let i = $index) {
+            <a [routerLink]="['/realisations', project.slug]"
+            reveal [revealDelay]="(i % 3) * 100"
+            class="card-hover group relative rounded-3xl overflow-hidden block"
+            [class.md:col-span-2]="i === 0"
+            [class.row-span-1]="true"
+            style="text-decoration:none;min-height:300px">
+
+            <!-- Image fond -->
+            @if (project.coverImage) {
+                <img [src]="project.coverImage" [alt]="project.coverImageAlt || project.title"
+                class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            } @else {
+                <div class="absolute inset-0 bg-gradient-to-br" [class]="gradients[i % gradients.length]"></div>
+                <div class="absolute inset-0 flex items-center justify-center opacity-10">
+                <span class="icon text-white" style="font-size:120px">work_history</span>
+                </div>
+            }
+
+            <!-- Overlay gradient -->
+            <div class="absolute inset-0 bg-gradient-to-t from-nuit/95 via-nuit/30 to-transparent"></div>
+
+            <!-- Contenu -->
+            <div class="absolute inset-0 p-7 flex flex-col justify-between">
+                <!-- Top : secteur -->
+                <div class="flex items-start justify-between">
+                @if (project.sector) {
+                    <span class="px-3 py-1.5 bg-amber text-white text-sm font-black uppercase rounded-full">
+                    {{ project.sector }}
+                    </span>
+                }
+                @if (project.projectDate) {
+                    <span class="px-3 py-1.5 bg-white/10 backdrop-blur text-white/80 text-sm font-medium rounded-full">
+                    {{ project.projectDate | date:'yyyy' }}
+                    </span>
+                }
+                </div>
+
+                <!-- Bottom : titre + CTA -->
+                <div>
+                <h3 class="text-white font-bold text-xl leading-tight mb-2">{{ project.title }}</h3>
+                @if (project.client) {
+                    <p class="text-white/60 text-smt mb-4">{{ project.client }}</p>
+                }
+                <div class="flex items-center gap-2 text-amber font-bold text-smt opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    Voir le projet
+                    <span class="icon" style="font-size:18px">arrow_forward</span>
+                </div>
+                </div>
+            </div>
+            </a>
+        }
+        </div>
+
+        <!-- Pagination -->
+        @if (hasMore()) {
+        <div class="text-center mt-12" reveal>
+            <button (click)="loadMore()" [disabled]="loadingMore()"
+            class="btn btn-dark px-10 py-4 text-base">
+            @if (loadingMore()) {
+                <span class="icon animate-spin" style="font-size:20px">progress_activity</span>
+            } @else {
+                <span class="icon" style="font-size:20px">expand_more</span>
+            }
+            Voir plus de réalisations
+            </button>
+        </div>
+        }
+    }
+    </div>
+</section>

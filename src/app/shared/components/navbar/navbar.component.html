@@ -1,0 +1,104 @@
+<header
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  [class.navbar-scrolled]="scrolled()"
+  [style.background]="scrolled() ? '' : 'rgba(27, 38, 59, 0.95)'"
+>
+  <div class="container-mica">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center gap-3 group">
+        <div >
+          <img src="assets/images/logo.jpeg" alt="Logo MICA" class="object-contain" style="width:45px;height:75px">
+        </div>
+      </a>
+
+      <!-- Nav desktop -->
+      <nav class="hidden lg:flex items-center gap-7">
+        @for (link of navLinks; track link.path) {
+          <a [routerLink]="link.path"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact: link.path==='/'}"
+             class="nav-link text-base">
+            {{ link.label }}
+          </a>
+        }
+      </nav>
+
+      <!-- Actions droite -->
+      <div class="flex items-center gap-3">
+
+        <!-- Conformité IMF - badge distinct, ton amber avec icône -->
+        <a routerLink="/mica-scan"
+          class="hidden lg:flex items-center gap-2 px-5 py-2 rounded-xl font-black text-sm uppercase tracking-wider transition-all border-2 border-amber text-amber hover:bg-amber hover:text-white group">
+          <span class="icon group-hover:rotate-12 transition-transform" style="font-size:16px">verified_user</span>
+          Scan IMF
+        </a>
+
+        <!-- Academy - fond amber plein -->
+        <a routerLink="/academy"
+          class="hidden md:flex items-center gap-2 px-4 py-2.5 bg-amber text-white text-sm font-black uppercase tracking-wider rounded-xl hover:bg-amber/90 transition-all">
+          <span class="icon" style="font-size:16px">school</span>
+          Academy
+        </a>
+
+        <!-- Nous contacter - discret -->
+        <a routerLink="/contact"
+          class="hidden lg:flex btn btn-secondary text-sm px-5 py-2.5">
+          Nous contacter
+        </a>
+
+        <!-- Burger mobile -->
+        <button
+          (click)="mobileOpen.set(!mobileOpen())"
+          class="lg:hidden flex flex-col gap-1.5 p-2 cursor-pointer"
+          aria-label="Menu">
+          <span class="block w-6 h-0.5 bg-white transition-all duration-300"
+                [class.rotate-45]="mobileOpen()" [class.translate-y-2]="mobileOpen()"></span>
+          <span class="block w-6 h-0.5 bg-white transition-all duration-300"
+                [class.opacity-0]="mobileOpen()"></span>
+          <span class="block w-6 h-0.5 bg-white transition-all duration-300"
+                [class.-rotate-45]="mobileOpen()" [class.-translate-y-2]="mobileOpen()"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div class="lg:hidden overflow-hidden transition-all duration-300 bg-nuit/98 backdrop-blur-md"
+       [class.max-h-0]="!mobileOpen()"
+       [class.max-h-screen]="mobileOpen()">
+    <div class="container-mica py-6 space-y-1">
+
+      @for (link of navLinks; track link.path) {
+        <a [routerLink]="link.path"
+           (click)="mobileOpen.set(false)"
+           class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 rounded-xl transition-all font-medium text-base">
+          <span class="icon text-amber" style="font-size:20px">{{ link.icon }}</span>
+          {{ link.label }}
+        </a>
+      }
+
+      <div class="pt-4 flex flex-col gap-3">
+
+        <!-- Conformité IMF mobile -->
+        <a routerLink="/mica-scan" (click)="mobileOpen.set(false)"
+          class="flex items-center gap-3 px-5 py-3.5 border-2 border-amber rounded-xl text-amber font-black text-sm uppercase tracking-wider hover:bg-amber hover:text-white transition-all justify-center">
+          <span class="icon" style="font-size:18px">verified_user</span>
+          Scan IMF
+        </a>
+
+        <a routerLink="/academy" (click)="mobileOpen.set(false)"
+          class="btn btn-primary text-center justify-center">
+          <span class="icon" style="font-size:18px">school</span>
+          MICA Academy
+        </a>
+
+        <a routerLink="/contact" (click)="mobileOpen.set(false)"
+          class="btn btn-secondary text-center justify-center">
+          Nous contacter
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

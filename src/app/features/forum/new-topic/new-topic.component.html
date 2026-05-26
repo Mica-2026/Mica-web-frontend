@@ -1,0 +1,172 @@
+<div class="min-h-screen bg-creme pt-32 pb-20">
+    <div class="container-mica max-w-3xl">
+
+    <!-- Header -->
+    <div class="mb-10">
+        <nav class="flex items-center gap-2 text-smt text-slate-400 mb-6">
+        <a routerLink="/" class="hover:text-amber transition-colors">Accueil</a>
+        <span class="icon" style="font-size:16px">chevron_right</span>
+        <a routerLink="/forum" class="hover:text-amber transition-colors">Forum</a>
+        <span class="icon" style="font-size:16px">chevron_right</span>
+        <span class="text-amber">Nouveau sujet</span>
+        </nav>
+        <h1 class="heading-display text-3xl text-nuit mb-2">Créer un nouveau sujet</h1>
+        <p class="text-slate-500 text-smt">Partagez votre question, expérience ou réflexion avec la communauté.</p>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <!-- Titre -->
+        <div class="p-8 border-b border-slate-100">
+            <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-3">
+            Titre du sujet *
+            </label>
+            <input type="text" formControlName="title"
+            placeholder="Posez votre question ou décrivez votre sujet en une phrase claire..."
+            class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-base font-medium focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all placeholder:text-slate-300"
+            [class.border-red-300]="isInvalid('title')" />
+            @if (isInvalid('title')) {
+            <p class="text-red-400 text-sm mt-2">Le titre doit faire au moins 5 caractères</p>
+            }
+            <p class="text-sm text-slate-400 mt-2 text-right">
+            {{ form.get('title')?.value?.length ?? 0 }}/255
+            </p>
+        </div>
+
+        <!-- Catégorie -->
+        <div class="p-8 border-b border-slate-100">
+            <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-3">
+            Catégorie(Optionnel)
+            </label>
+            @if (categoriesLoading()) {
+            <div class="skeleton h-12 rounded-xl"></div>
+            } @else {
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                @for (cat of categories(); track cat.id) {
+                <button type="button" (click)="selectCategory(cat)"
+                    class="flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all"
+                    [class.border-nuit]="selectedCategory()?.id === cat.id"
+                    [class.bg-nuit]="selectedCategory()?.id === cat.id"
+                    [class.text-white]="selectedCategory()?.id === cat.id"
+                    [class.border-slate-200]="selectedCategory()?.id !== cat.id"
+                    [class.hover:border-slate-300]="selectedCategory()?.id !== cat.id"
+                    [class.bg-white]="selectedCategory()?.id !== cat.id">
+                    <span class="icon flex-shrink-0" style="font-size:20px"
+                        [class.text-amber]="selectedCategory()?.id === cat.id"
+                        [class.text-slate-400]="selectedCategory()?.id !== cat.id">
+                    {{ cat.icon || 'folder' }}
+                    </span>
+                    <div class="min-w-0">
+                    <p class="font-bold text-smt truncate"
+                        [class.text-white]="selectedCategory()?.id === cat.id"
+                        [class.text-nuit]="selectedCategory()?.id !== cat.id">
+                        {{ cat.name }}
+                    </p>
+                   <p
+                        class="text-sm mt-0.5"
+                        [ngClass]="{
+                            'text-white/60': selectedCategory()?.id === cat.id,
+                            'text-slate-400': selectedCategory()?.id !== cat.id
+                        }"
+                        >
+                        {{ cat.topicCount }} sujet(s)
+                    </p>
+                    </div>
+                </button>
+
+                <!-- Sous-catégories -->
+                @if (cat.children && cat.children.length > 0) {
+                    @for (child of cat.children; track child.id) {
+                    <button type="button" (click)="selectCategory(child)"
+                        class="flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ml-4"
+                        [class.border-nuit]="selectedCategory()?.id === child.id"
+                        [class.bg-nuit]="selectedCategory()?.id === child.id"
+                        [class.border-slate-200]="selectedCategory()?.id !== child.id"
+                        [class.bg-slate-50]="selectedCategory()?.id !== child.id">
+                        <span class="icon text-slate-300 flex-shrink-0" style="font-size:14px">subdirectory_arrow_right</span>
+                        <p class="font-medium text-sm truncate"
+                            [class.text-white]="selectedCategory()?.id === child.id"
+                            [class.text-slate-600]="selectedCategory()?.id !== child.id">
+                        {{ child.name }}
+                        </p>
+                    </button>
+                    }
+                }
+                }
+            </div>
+            }
+        </div>
+
+        <!-- Contenu -->
+        <div class="p-8 border-b border-slate-100">
+            <label class="block text-sm font-black text-slate-500 uppercase tracking-widest mb-3">
+            Contenu *
+            </label>
+
+            <!-- Toolbar simple -->
+            <div class="flex flex-wrap items-center gap-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-t-xl border-b-0">
+            @for (btn of toolbarBtns; track btn.label) {
+                <button type="button" (click)="insertFormat(btn.before, btn.after)"
+                class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200 hover:text-nuit transition-colors text-sm font-bold"
+                [title]="btn.label">
+                @if (btn.icon) {
+                    <span class="icon" style="font-size:17px">{{ btn.icon }}</span>
+                } @else {
+                    {{ btn.label }}
+                }
+                </button>
+            }
+            </div>
+
+            <textarea #contentArea formControlName="content" rows="12"
+            placeholder="Rédigez ici le détail de votre sujet. Soyez précis et clair pour obtenir des réponses pertinentes. &#10;&#10;Vous pouvez utiliser du texte brut ou le format Markdown (# Titre, **gras**, *italique*, - liste)."
+            class="w-full px-5 py-4 bg-white border border-slate-200 rounded-b-xl text-smt resize-y focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all leading-relaxed font-mono"
+            [class.border-red-300]="isInvalid('content')"></textarea>
+
+            <div class="flex items-center justify-between mt-2">
+            @if (isInvalid('content')) {
+                <p class="text-red-400 text-sm">Le contenu doit faire au moins 10 caractères</p>
+            } @else {
+                <p class="text-sm text-slate-400">Markdown supporté</p>
+            }
+            <p class="text-sm text-slate-400">
+                {{ form.get('content')?.value?.length ?? 0 }} caractères
+            </p>
+            </div>
+        </div>
+
+        <!-- Règles + Submit -->
+        <div class="p-8 bg-slate-50">
+            <!-- Rappel règles -->
+            <div class="flex items-start gap-3 p-4 bg-amber/5 border border-amber/20 rounded-xl mb-6">
+            <span class="icon text-amber flex-shrink-0" style="font-size:20px">info</span>
+            <div class="text-sm text-slate-600 leading-relaxed">
+                <p class="font-bold text-nuit mb-1">Rappel des règles du forum</p>
+                Soyez respectueux, précis et constructif. Pas de spam ni de contenu offensant.
+                <a routerLink="/cgu-forum" target="_blank" class="text-amber hover:underline ml-1">Lire les CGU</a>
+            </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a routerLink="/forum" class="btn btn-ghost flex-1 justify-center">
+                <span class="icon" style="font-size:18px">arrow_back</span>
+                Annuler
+            </a>
+            <button type="submit" [disabled]="submitting()"
+                class="btn btn-primary flex-1 justify-center text-base py-4">
+                @if (submitting()) {
+                <span class="icon animate-spin" style="font-size:20px">progress_activity</span>
+                Publication...
+                } @else {
+                <span class="icon" style="font-size:20px">send</span>
+                Publier le sujet
+                }
+            </button>
+            </div>
+        </div>
+        </form>
+    </div>
+    </div>
+</div>

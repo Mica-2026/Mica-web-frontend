@@ -1,0 +1,227 @@
+<!-- HERO -->
+<section class="pt-32 pb-16 bg-nuit relative overflow-hidden">
+    <div class="absolute inset-0">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-amber/8 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-flamme/5 rounded-full blur-3xl"></div>
+    </div>
+    <div class="container-mica relative z-10">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+        <div class="badge-mica mb-5">Communauté MICA</div>
+        <h1 class="heading-display text-4xl md:text-5xl text-white mb-4">
+            Le Forum<br/>
+            <span class="text-gradient-amber">de la communauté</span>
+        </h1>
+        <p class="text-slate-300 text-lg max-w-xl">
+            Échangez, posez vos questions, partagez vos expériences avec des professionnels africains passionnés.
+        </p>
+        </div>
+        @if (auth.isLoggedIn()) {
+        <button (click)="router.navigate(['/forum/nouveau'])"
+            class="btn btn-primary flex-shrink-0 text-base px-8 py-4">
+            <span class="icon" style="font-size:20px">add</span>
+            Nouveau sujet
+        </button>
+        } @else {
+        <div class="flex flex-col items-start gap-3 flex-shrink-0">
+            <a routerLink="/auth/inscription" class="btn btn-primary text-base px-8 py-4">
+            <span class="icon" style="font-size:20px">person_add</span>
+            Rejoindre le forum
+            </a>
+            <p class="text-slate-400 text-sm text-center w-full">
+            Déjà membre ?
+                <a [routerLink]="['/auth/connexion']" [queryParams]="{redirect: '/forum'}"
+                class="text-amber hover:underline">
+                <span class="icon" style="font-size:15px">login</span>
+                Se connecter
+                </a>
+            </p>
+        </div>
+        }
+    </div>
+
+    <!-- Stats bar -->
+    <!-- <div class="flex flex-wrap gap-6 mt-10 pt-8 border-t border-white/10">
+        @for (stat of forumStats; track stat.label) {
+        <div class="flex items-center gap-2">
+            <span class="icon text-amber" style="font-size:18px">{{ stat.icon }}</span>
+            <span class="text-white font-bold">{{ stat.value }}</span>
+            <span class="text-slate-400 text-smt">{{ stat.label }}</span>
+        </div>
+        }
+    </div> -->
+    </div>
+</section>
+
+<!-- RECHERCHE -->
+<section class="bg-white border-b border-slate-100 sticky top-20 z-30 shadow-sm">
+    <div class="container-mica py-4">
+    <div class="relative max-w-xl">
+        <span class="icon absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" style="font-size:18px">search</span>
+        <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="onSearch()"
+        placeholder="Rechercher dans le forum..."
+        class="w-full pl-11 pr-4 py-2.5 border border-slate-200 rounded-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber transition-all" />
+    </div>
+    </div>
+</section>
+
+<!-- CATÉGORIES + TOPICS -->
+<section class="section bg-white">
+    <div class="container-mica">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+
+        <!-- Sidebar catégories -->
+        <div class="lg:col-span-1">
+        <h3 class="font-bold text-nuit text-smt uppercase tracking-widest mb-5">Catégories</h3>
+        <div class="space-y-2">
+            <button (click)="setCategory(null)"
+            class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-smt font-semibold transition-all"
+            [class.bg-nuit]="!activeCategory()"
+            [class.text-white]="!activeCategory()"
+            [class.bg-slate-50]="activeCategory()"
+            [class.text-slate-600]="activeCategory()"
+            [class.hover:bg-slate-100]="activeCategory()">
+            <span class="flex items-center gap-2">
+                <span class="icon" style="font-size:18px">forum</span>
+                Tous les sujets
+            </span>
+            </button>
+            @for (cat of categories(); track cat.id) {
+            <button (click)="setCategory(cat)"
+                class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-smt font-semibold transition-all"
+                [class.bg-nuit]="activeCategory()?.id === cat.id"
+                [class.text-white]="activeCategory()?.id === cat.id"
+                [class.bg-slate-50]="activeCategory()?.id !== cat.id"
+                [class.text-slate-600]="activeCategory()?.id !== cat.id"
+                [class.hover:bg-slate-100]="activeCategory()?.id !== cat.id">
+                <span class="flex items-center gap-2">
+                <span class="icon" style="font-size:18px">{{ cat.icon || 'folder' }}</span>
+                {{ cat.name }}
+                </span>
+                <span class="text-sm font-black opacity-60">{{ cat.topicCount }}</span>
+            </button>
+            @if (cat.children && cat.children.length > 0 && activeCategory()?.id === cat.id) {
+                @for (child of cat.children; track child.id) {
+                <button (click)="setCategory(child)"
+                    class="w-full flex items-center justify-between pl-10 pr-4 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-500 hover:bg-slate-50">
+                    <span class="flex items-center gap-2">
+                    <span class="icon" style="font-size:16px">subdirectory_arrow_right</span>
+                    {{ child.name }}
+                    </span>
+                    <span class="font-bold opacity-60">{{ child.topicCount }}</span>
+                </button>
+                }
+            }
+            }
+        </div>
+        </div>
+
+        <!-- Liste topics -->
+        <div class="lg:col-span-3">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-bold text-nuit text-lg">
+            {{ activeCategory() ? activeCategory()!.name : 'Tous les sujets' }}
+            <span class="text-slate-400 font-normal text-base ml-2">({{ totalTopics() }})</span>
+            </h2>
+            @if (auth.isLoggedIn()) {
+            <button (click)="router.navigate(['/forum/nouveau'])" class="btn btn-primary text-smt px-5 py-2.5">
+                <span class="icon" style="font-size:18px">add</span>
+                Nouveau sujet
+            </button>
+            }
+        </div>
+
+        @if (loading()) {
+            <div class="space-y-3">
+            @for (i of [1,2,3,4,5,6]; track i) { <div class="skeleton h-20 rounded-xl"></div> }
+            </div>
+        } @else if (topics().length === 0) {
+            <div class="text-center py-16 bg-slate-50 rounded-2xl">
+            <span class="icon text-slate-200" style="font-size:56px;display:block;margin-bottom:12px">forum</span>
+            <p class="text-slate-400 font-medium mb-2">Aucun sujet dans cette catégorie</p>
+            @if (auth.isLoggedIn()) {
+                <button class="btn btn-primary mt-4 inline-flex text-smt">Créer le premier sujet</button>
+            }
+            </div>
+        } @else {
+            <div class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden">
+            @for (topic of topics(); track topic.id) {
+                <a [routerLink]="['/forum/topic', topic.slug]"
+                class="topic-card group"
+                style="text-decoration:none">
+
+                <!-- Avatar auteur -->
+                <div class="flex-shrink-0">
+                    @if (topic.author.avatar) {
+                    <img [src]="topic.author.avatar" [alt]="topic.author.firstName"
+                        class="w-10 h-10 rounded-xl object-cover" />
+                    } @else {
+                    <div class="w-10 h-10 rounded-xl bg-amber/10 flex items-center justify-center">
+                        <span class="icon text-amber" style="font-size:20px">person</span>
+                    </div>
+                    }
+                </div>
+
+                <!-- Contenu -->
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap mb-1">
+                    @if (topic.isPinned) {
+                        <span class="icon text-amber" style="font-size:14px" title="Épinglé">push_pin</span>
+                    }
+                    @if (topic.status === 'locked') {
+                        <span class="icon text-slate-400" style="font-size:14px" title="Verrouillé">lock</span>
+                    }
+                    <h3 class="font-bold text-nuit text-smt group-hover:text-amber transition-colors truncate">
+                        {{ topic.title }}
+                    </h3>
+                    </div>
+                    <p class="text-sm text-slate-400 flex items-center gap-3 flex-wrap">
+                    @if (topic.category) {
+                        <span class="flex items-center gap-1">
+                            <span class="icon" style="font-size:12px">folder</span>
+                            {{ topic.category.name }}
+                        </span>
+                    }
+                    @if (topic.author) {
+                        <span class="flex items-center gap-1">
+                            <span class="icon" style="font-size:12px">person</span>
+                            {{ topic.author.firstName }} {{ topic.author.lastName }}
+                        </span>
+                    }
+                    </p>
+                </div>
+
+                <!-- Stats -->
+                <div class="flex-shrink-0 flex items-center gap-4 text-sm text-slate-400">
+                    <div class="hidden md:flex flex-col items-center">
+                    <span class="font-black text-nuit text-base">{{ topic.replyCount }}</span>
+                    <span>réponse(s)</span>
+                    </div>
+                    <div class="hidden md:flex flex-col items-center">
+                    <span class="font-black text-nuit text-base">{{ topic.viewCount }}</span>
+                    <span>vue(s)</span>
+                    </div>
+                </div>
+                </a>
+            }
+            </div>
+
+            <!-- Pagination -->
+            @if (totalPages() > 1) {
+            <div class="flex items-center justify-center gap-2 mt-8">
+                <button [disabled]="currentPage() <= 1" (click)="goToPage(currentPage() - 1)"
+                class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 disabled:opacity-30 hover:bg-slate-50 transition-colors">
+                <span class="icon" style="font-size:20px">chevron_left</span>
+                </button>
+                <span class="text-smt text-slate-500 font-medium px-4">{{ currentPage() }} / {{ totalPages() }}</span>
+                <button [disabled]="currentPage() >= totalPages()" (click)="goToPage(currentPage() + 1)"
+                class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 disabled:opacity-30 hover:bg-slate-50 transition-colors">
+                <span class="icon" style="font-size:20px">chevron_right</span>
+                </button>
+            </div>
+            }
+        }
+        </div>
+    </div>
+    </div>
+</section>

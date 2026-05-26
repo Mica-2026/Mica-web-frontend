@@ -1,0 +1,118 @@
+<!-- ── HERO ──────────────────────────────────────────── -->
+<section class="relative pt-32 pb-20 bg-nuit overflow-hidden">
+    <div class="absolute inset-0">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-amber/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-flamme/5 rounded-full blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[0.03]"
+            style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px"></div>
+    </div>
+    <div class="container-mica relative z-10 text-center">
+    <div class="badge-mica mb-6 inline-flex">Références clients</div>
+    <h1 class="heading-display text-4xl md:text-5xl text-white mb-6">
+        Des dirigeants qui<br/>
+        <span class="text-gradient-amber">nous font confiance</span>
+    </h1>
+    <p class="text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
+        Nos clients sont des chefs d'entreprise, des dirigeants et des décideurs
+        qui ont choisi MICA pour transformer leur vision en réalité concrète.
+    </p>
+
+    <!-- Stats -->
+    <!-- <div class="flex flex-wrap items-center justify-center gap-10 mt-14">
+        @for (stat of stats; track stat.label) {
+        <div class="text-center">
+            <p class="font-display text-4xl font-black text-amber leading-none">{{ stat.value }}</p>
+            <p class="text-slate-400 text-sm mt-1">{{ stat.label }}</p>
+        </div>
+        }
+    </div> -->
+    </div>
+</section>
+
+<!-- ── TÉMOIGNAGES ────────────────────────────────────── -->
+<section class="section bg-creme">
+    <div class="container-mica">
+
+    @if (loading()) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (i of [1,2,3,4,5,6]; track i) {
+            <div class="skeleton h-64 rounded-3xl"></div>
+        }
+        </div>
+    } @else if (testimonials().length === 0) {
+        <div class="text-center py-24">
+        <span class="icon text-slate-200" style="font-size:64px;display:block;margin-bottom:16px">format_quote</span>
+        <p class="text-slate-400 font-medium text-lg">Aucun témoignage disponible pour le moment.</p>
+        </div>
+    } @else {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (t of testimonials(); track t.id; let i = $index) {
+            <div reveal [revealDelay]="(i % 3) * 80"
+            class="group bg-white rounded-3xl p-8 border border-slate-100 hover:border-amber/20 hover:shadow-xl transition-all duration-300 flex flex-col">
+
+            <!-- Guillemets -->
+            <div class="font-display text-7xl text-amber/15 leading-none mb-2 font-black -ml-1">"</div>
+
+            <!-- Étoiles -->
+            <div class="flex gap-1 mb-5">
+                @for (star of [1,2,3,4,5]; track star) {
+                <span class="icon" style="font-size:16px"
+                        [style.color]="star <= t.rating ? '#E68A00' : '#e2e8f0'">star</span>
+                }
+            </div>
+
+            <!-- Contenu -->
+            <p class="text-slate-600 leading-relaxed flex-1 mb-8 italic text-base">
+                " {{ t.content }} "
+            </p>
+
+            <!-- Auteur -->
+            <div class="flex items-center gap-4 pt-6 border-t border-slate-100">
+                <!-- Avatar -->
+                <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 font-black text-sm text-white overflow-hidden shadow-md"
+                    [style.background]="avatarBg(i)">
+                @if (t.authorAvatar) {
+                    <img [src]="t.authorAvatar" [alt]="t.authorName"
+                    class="w-full h-full object-cover" />
+                } @else {
+                    {{ t.authorName.charAt(0) }}
+                }
+                </div>
+                <div class="flex-1 min-w-0">
+                <p class="font-black text-nuit text-sm">{{ t.authorName }}</p>
+                <p class="text-slate-400 text-xs mt-0.5">{{ t.authorRole }}</p>
+                </div>
+                <!-- Guillemet fermant décoratif -->
+                <div class="font-display text-5xl text-amber/10 font-black leading-none self-end">"</div>
+            </div>
+            </div>
+        }
+        </div>
+    }
+    </div>
+</section>
+
+<!-- ── CTA CONTACT ────────────────────────────────────── -->
+<section class="section-sm bg-nuit relative overflow-hidden">
+    <div class="absolute inset-0">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber/5 rounded-full blur-3xl"></div>
+    </div>
+    <div class="container-mica relative z-10 text-center" reveal>
+    <h2 class="heading-display text-3xl md:text-4xl text-white mb-4">
+        Rejoignez nos clients satisfaits
+    </h2>
+    <p class="text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
+        Parlons de vos enjeux. Notre équipe est disponible pour étudier votre situation
+        et vous proposer un accompagnement sur mesure.
+    </p>
+    <div class="flex flex-wrap gap-4 justify-center">
+        <a routerLink="/contact" class="btn btn-primary text-base px-8 py-4">
+        <span class="icon" style="font-size:20px">mail</span>
+        Nous contacter
+        </a>
+        <a routerLink="/nos-services" class="btn btn-secondary text-base px-8 py-4">
+        Découvrir nos services
+        </a>
+    </div>
+    </div>
+</section>

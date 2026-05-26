@@ -1,0 +1,32 @@
+<div class="min-h-screen bg-creme flex items-center justify-center p-6 pt-28">
+    <div class="w-full max-w-md text-center">
+    @if (loading()) {
+        <div class="bg-white rounded-3xl p-12 shadow-xl">
+        <span class="icon animate-spin text-amber block mb-4" style="font-size:48px">progress_activity</span>
+        <p class="text-slate-500 font-medium">Vérification en cours...</p>
+        </div>
+    } @else if (success()) {
+        <div class="bg-white rounded-3xl p-12 shadow-xl">
+        <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="icon text-green-500" style="font-size:48px">verified</span>
+        </div>
+        <h1 class="text-2xl font-black text-nuit italic mb-3">Email vérifié !</h1>
+        <p class="text-slate-500 mb-8">Votre compte est maintenant actif. Vous pouvez vous connecter.</p>
+        <a routerLink="/auth/connexion" class="btn btn-primary inline-flex">
+            Se connecter
+        </a>
+        </div>
+    } @else {
+        <div class="bg-white rounded-3xl p-12 shadow-xl">
+        <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="icon text-red-400" style="font-size:48px">error</span>
+        </div>
+        <h1 class="text-2xl font-black text-nuit italic mb-3">Lien invalide</h1>
+        <p class="text-slate-500 mb-8">Ce lien est invalide ou expiré. Veuillez vous réinscrire.</p>
+        <a routerLink="/auth/inscription" class="btn btn-dark inline-flex">
+            Créer un compte
+        </a>
+        </div>
+    }
+    </div>
+</div>

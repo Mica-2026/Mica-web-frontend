@@ -1,0 +1,354 @@
+
+    <!-- ═══ HERO - Vision + Valeurs ════════════════════════ -->
+    <section class="relative pt-32 pb-20 bg-nuit overflow-hidden">
+      <div class="absolute inset-0">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-flamme/5 rounded-full blur-3xl"></div>
+      </div>
+      <div class="container-mica relative z-10">
+
+        <!-- Vision -->
+        <div class="max-w-3xl mb-16 mx-auto text-center">
+          <div class="badge-mica mb-6 justify-center text-base">Notre Vision</div>
+          <h1 class="heading-display text-4xl md:text-5xl text-white mb-6 leading-tight">
+            Devenir le cabinet de référence qui transforme durablement
+            <span class="text-gradient-amber">le tissu entrepreneurial de notre région.</span>
+          </h1>
+          <p class="text-slate-300 text-lg leading-relaxed">
+            Pour la transformation financière et stratégique de nos PME/PMI et de nos institutions
+            de Microfinance, en combinant conseil expert, outils digitaux et innovation.
+          </p>
+
+          <!-- Valeurs rapides -->
+         <!-- <div class="mt-16" reveal>
+          <p class="text-xs font-black text-slate-500 uppercase tracking-[0.3em] mb-6 justify-center">Nos valeurs</p>
+            <div class="flex flex-wrap mt-8">
+            @for (v of heroValues; track v.label) {
+              <div class="flex items-center gap-2 bg-white/8 border border-white/10 rounded-full px-4 py-2">
+                <span class="text-lg">{{ v.emoji }}</span>
+                <span class="text-white/80 text-sm font-bold uppercase tracking-wider">{{ v.label }}</span>
+              </div>
+            }
+          </div>
+         </div> -->
+        </div>
+
+       
+        
+      
+      </div>
+    </section>
+
+    <!-- ═══ MISSION - 4 piliers ══════════════════════════════ -->
+    <section class="section bg-white">
+      <div class="container-mica">
+        <div class="text-center mb-16" reveal>
+          <div class="badge-mica mb-5 text-base">Notre Mission</div>
+          <h2 class="heading-display text-3xl md:text-4xl text-nuit mb-4">
+            Quatre piliers,<br/>
+            <span class="heading-serif text-amber">un seul objectif : votre réussite</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14 max-w-4xl mx-auto">
+          @for (pilier of piliers; track pilier.letter; let i = $index) {
+            <div reveal [revealDelay]="i * 100" class="flex items-start gap-6">
+              <!-- Lettre -->
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-black text-white shadow-lg"
+                     [style.background]="pilier.color">
+                  {{ pilier.letter }}
+                </div>
+              </div>
+              <!-- Texte -->
+              <div class="flex-1 min-w-0 pt-1">
+                <!-- <p class="text-xs font-black uppercase tracking-[0.25em] mb-1"
+                   [style.color]="pilier.color">{{ pilier.tag }}</p> -->
+                <h3 class="font-bold text-nuit text-xl mb-3">{{ pilier.title }}</h3>
+                <p class="text-slate-500 text-base leading-relaxed text-justify">{{ pilier.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ NOS VALEURS ══════════════════════════════════════ -->
+    <section class="section bg-nuit relative overflow-hidden">
+      <div class="absolute inset-0">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber/8 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-flamme/5 rounded-full blur-3xl"></div>
+        <div class="absolute inset-0 opacity-[0.02]"
+            style="background-image:repeating-linear-gradient(60deg,#E68A00 0px,#E68A00 1px,transparent 1px,transparent 50px),repeating-linear-gradient(120deg,#E68A00 0px,#E68A00 1px,transparent 1px,transparent 50px);background-size:100px 100px">
+        </div>
+      </div>
+
+      <div class="container-mica relative z-10">
+        <div class="text-center mb-14" reveal>
+          <div class="badge-mica mb-5 text-base">Nos Valeurs</div>
+          <!-- <h2 class="heading-display text-3xl md:text-4xl text-white mb-4">
+            Nos Valeurs
+          </h2> -->
+          <p class="text-slate-400 max-w-xl mx-auto">
+            Cinq valeurs fondamentales qui structurent notre manière de travailler
+            et de nous engager aux côtés de nos clients chaque jour.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          @for (v of valeurs; track v.label; let i = $index) {
+            <div reveal [revealDelay]="i * 80"
+              class="group flex flex-col items-center text-center p-2 rounded-3xl border border-white/8 hover:border-amber/30 transition-all duration-300 hover:bg-white/5 cursor-default">
+
+              <!-- Emoji / Icône -->
+              <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
+                  [style.background]="v.bg">
+                <span class="text-3xl">{{ v.emoji }}</span>
+              </div>
+
+              <!-- Label -->
+              <h3 class="font-black text-white text-base mb-3 uppercase tracking-wider">
+                {{ v.label }}
+              </h3>
+
+<!--            
+              <div class="w-8 h-0.5 bg-amber/30 group-hover:w-14 group-hover:bg-amber transition-all duration-500 mb-4"></div>
+
+              <p class="text-slate-400 text-xs leading-relaxed">{{ v.desc }}</p> -->
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ DÉMARCHE D'ENGAGEMENT ════════════════════════════ -->
+    <section class="section bg-creme">
+      <div class="container-mica">
+         <div class="text-center mb-14" reveal>
+          <div class="badge-mica mb-5 text-base">Notre démarche</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+          <!-- Gauche : texte intro -->
+          <div reveal>
+            <h2 class="heading-display text-3xl md:text-4xl text-nuit mb-6">
+              De la réflexion<br/>
+              <span class="heading-serif text-amber">à l'exécution.</span>
+            </h2>
+            <p class="text-slate-500 leading-relaxed text-lg mb-8">
+              Notre philosophie : <br/> <strong><em>« les entreprises qui avancent, ne le font pas seules »</em>.</strong>
+            </p>
+            <a routerLink="/contact" class="btn btn-dark inline-flex">
+              <span class="icon" style="font-size:18px">handshake</span>
+              Travailler avec MICA
+            </a>
+          </div>
+
+          <!-- Droite : 3 étapes -->
+          <div class="space-y-0" reveal>
+            @for (step of demarche; track step.num; let last = $last) {
+              <div class="flex items-start gap-6">
+                <!-- Numéro + ligne verticale -->
+                <div class="flex flex-col items-center flex-shrink-0">
+                  <div class="w-12 h-12 rounded-2xl bg-nuit flex items-center justify-center text-xl font-black text-amber shadow-lg">
+                    {{ step.num }}
+                  </div>
+                  @if (!last) {
+                    <div class="w-px flex-1 bg-gradient-to-b from-nuit/20 to-transparent mt-2 mb-2" style="min-height:40px"></div>
+                  }
+                </div>
+                <!-- Contenu -->
+                <div class="pb-10">
+                  <h3 class="font-bold text-nuit text-lg mb-2">{{ step.title }}</h3>
+                  <p class="text-slate-500 text-sm leading-relaxed">{{ step.desc }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRISE CHRONOLOGIQUE -->
+<!-- <section class="section bg-white">
+    <div class="container-mica">
+    <div class="text-center mb-16" reveal>
+        <div class="badge-mica mb-5 text-base">Notre parcours</div>
+        <h2 class="heading-display text-3xl md:text-4xl text-nuit">Les étapes clés de MICA</h2>
+    </div>
+    <div class="relative max-w-4xl mx-auto">
+        <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-slate-100 hidden md:block"></div>
+
+        <div class="space-y-12">
+        @for (item of timeline; track item.year; let i = $index) {
+            <div reveal [revealDelay]="i * 100"
+            class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center"
+            [class.md:text-right]="i % 2 === 0">
+            <div [class.md:order-1]="i % 2 !== 0">
+                <span class="inline-block px-4 py-2 bg-amber text-white text-sm font-black uppercase rounded-full mb-3">
+                {{ item.year }}
+                </span>
+                <h3 class="font-bold text-nuit text-lg mb-2">{{ item.title }}</h3>
+                <p class="text-slate-500 text-smt leading-relaxed">{{ item.description }}</p>
+            </div>
+            <div class="hidden md:flex items-center justify-center relative" [class.order-first]="i % 2 !== 0">
+                <div class="w-6 h-6 bg-amber rounded-full border-4 border-white shadow-lg z-10 absolute left-1/2 -translate-x-1/2"></div>
+            </div>
+            </div>
+        }
+        </div>
+    </div>
+    </div>
+</section> -->
+
+    <!-- ═══ ÉQUIPE ════════════════════════════════════════════ -->
+    <section class="section bg-white">
+      <div class="container-mica">
+         <div class="text-center mb-14" reveal>
+          <div class="badge-mica mb-5 text-base">Notre équipe</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div reveal>
+            <!-- <div class="badge-mica mb-5">Notre équipe</div> -->
+            <h2 class="heading-display text-3xl md:text-4xl text-nuit mb-6">
+              Des experts engagés<br/>
+              <span class="heading-serif text-amber">pour votre réussite</span>
+            </h2>
+            <p class="text-slate-500 text-lg leading-relaxed mb-8">
+              Une équipe d'experts avec plus de 20 années d'expérience dans les domaines
+              de la banque, de la finance, du juridique, de la conformité, de la gestion et des formations
+            </p>
+            <a routerLink="/contact" class="btn btn-primary inline-flex">
+              <span class="icon" style="font-size:18px">mail</span>
+              Rencontrer l'équipe
+            </a>
+          </div>
+
+          <!-- Stats équipe -->
+          <div class="grid grid-cols-2 gap-5" reveal>
+            @for (stat of teamStats; track stat.label; let i = $index) {
+              <div class="p-7 rounded-2xl"
+                   [class.bg-nuit]="i === 0"
+                   [class.bg-amber]="i === 1"
+                   [class.bg-creme]="i >= 2"
+                   [class.border-amber]="i >= 2"
+                   [class.border-2]="i >= 2">
+                <p class="text-4xl font-black mb-2"
+                   [class.text-amber]="i === 0"
+                   [class.text-white]="i === 1"
+                   [class.text-nuit]="i >= 2">
+                  {{ stat.value }}
+                </p>
+                <p
+                  class="text-sm font-medium"
+                  [ngClass]="{
+                    'text-slate-400': i === 0,
+                    'text-white/80': i === 1,
+                    'text-slate-500': i >= 2
+                  }"
+                >
+                  {{ stat.label }}
+                </p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TÉMOIGNAGES ══════════════════════════════════════ -->
+    <!-- <section class="section bg-creme">
+      <div class="container-mica">
+        <div class="text-center mb-14" reveal>
+          <div class="badge-mica mb-5 text-base">Références</div>
+          <h2 class="heading-display text-3xl md:text-4xl text-nuit mb-4">
+            Des dirigeants<br/>
+            <span class="heading-serif text-amber">qui nous font confiance</span>
+          </h2>
+          <p class="text-slate-500 max-w-xl mx-auto">
+            Nos clients sont des chefs d'entreprise, des dirigeants et des décideurs
+            qui ont choisi MICA pour transformer leur vision en réalité concrète.
+          </p>
+        </div>
+
+        @if (testimonialsLoading()) {
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            @for (i of [1,2,3]; track i) {
+              <div class="skeleton h-56 rounded-2xl"></div>
+            }
+          </div>
+        } @else if (testimonials().length === 0) {
+          <div class="text-center py-16">
+            <span class="icon text-slate-200" style="font-size:48px;display:block;margin-bottom:10px">format_quote</span>
+            <p class="text-slate-400 font-medium">Aucun témoignage pour le moment.</p>
+          </div>
+        } @else {
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (t of testimonials(); track t.id; let i = $index) {
+              <div reveal [revealDelay]="i * 80"
+                class="group bg-white rounded-3xl p-8 border border-slate-100 hover:border-amber/20 hover:shadow-lg transition-all duration-300 flex flex-col">
+
+                
+                <div class="font-display text-6xl text-amber/20 leading-none mb-3 font-black">"</div>
+
+              
+                <p class="text-slate-600 text-sm leading-relaxed flex-1 mb-6 italic">
+                  {{ t.content }}
+                </p>
+
+              
+                <div class="flex gap-1 mb-5">
+                  @for (star of [1,2,3,4,5]; track star) {
+                    <span class="icon" style="font-size:14px"
+                          [style.color]="star <= t.rating ? '#E68A00' : '#e2e8f0'">star</span>
+                  }
+                </div>
+
+                <div class="flex items-center gap-3 pt-5 border-t border-slate-100">
+                  <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm text-white overflow-hidden"
+                       [style.background]="avatarBg(i)">
+                    @if (t.authorAvatar) {
+                      <img [src]="t.authorAvatar" [alt]="t.authorName"
+                        class="w-full h-full object-cover" />
+                    } @else {
+                      {{ t.authorName.charAt(0) }}
+                    }
+                  </div>
+                  <div>
+                    <p class="font-black text-nuit text-sm">{{ t.authorName }}</p>
+                    <p class="text-slate-400 text-xs">{{ t.authorRole }}</p>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section> -->
+
+    <!-- ═══ CTA FINAL ═════════════════════════════════════════ -->
+    <section class="section-sm bg-nuit relative overflow-hidden">
+      <div class="absolute inset-0">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber/5 rounded-full blur-3xl"></div>
+      </div>
+      <div class="container-mica relative z-10 text-center" reveal>
+        <h2 class="heading-display text-3xl md:text-4xl text-white mb-4">
+          Mieux accompagner. Mieux conseiller.<br/>
+          <span class="text-gradient-amber">Mieux outiller.</span>
+        </h2>
+        <p class="text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
+          Parceque les entrepreneurs qui batissent durablement méritent un partenaire à la hauteur.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a routerLink="/contact" class="btn btn-primary text-base px-8 py-4">
+            <span class="icon" style="font-size:20px">mail</span>
+            Nous contacter
+          </a>
+          <a routerLink="/nos-services" class="btn btn-secondary text-base px-8 py-4">
+            Nos services
+          </a>
+        </div>
+      </div>
+    </section>

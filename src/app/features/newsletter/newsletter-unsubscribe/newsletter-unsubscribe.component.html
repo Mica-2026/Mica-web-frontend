@@ -1,0 +1,91 @@
+<div class="min-h-screen bg-creme flex items-center justify-center p-6 pt-28">
+    <div class="w-full max-w-lg text-center">
+
+    @if (loading()) {
+        <div class="bg-white rounded-3xl p-14 shadow-xl border border-slate-100">
+        <span class="icon animate-spin text-amber block mb-5" style="font-size:56px">progress_activity</span>
+        <p class="text-slate-500 font-medium">Traitement en cours...</p>
+        </div>
+    } @else if (!confirmed()) {
+        <!-- Étape 1 : demander confirmation -->
+        <div class="bg-white rounded-3xl p-12 shadow-xl border border-slate-100">
+        <div class="w-24 h-24 bg-amber/10 rounded-full flex items-center justify-center mx-auto mb-8">
+            <span class="icon text-amber" style="font-size:48px">unsubscribe</span>
+        </div>
+        <h1 class="heading-display text-2xl text-nuit italic mb-3">Se désabonner ?</h1>
+        <p class="text-slate-500 leading-relaxed mb-8 max-w-sm mx-auto">
+            Vous êtes sur le point de vous désabonner de la newsletter MICA.
+            Vous ne recevrez plus nos actualités, formations et conseils.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a routerLink="/" class="btn btn-ghost inline-flex">
+            <span class="icon" style="font-size:18px">arrow_back</span>
+            Annuler
+            </a>
+            <button (click)="confirmUnsubscribe()" [disabled]="unsubscribing()"
+            class="btn btn-dark inline-flex">
+            @if (unsubscribing()) {
+                <span class="icon animate-spin" style="font-size:18px">progress_activity</span>
+            } @else {
+                <span class="icon" style="font-size:18px">unsubscribe</span>
+            }
+            Confirmer le désabonnement
+            </button>
+        </div>
+        </div>
+    } @else if (success()) {
+        <!-- Succès désabonnement -->
+        <div class="bg-white rounded-3xl p-14 shadow-xl border border-slate-100">
+        <div class="w-28 h-28 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-8">
+            <span class="icon text-slate-400" style="font-size:56px">unsubscribe</span>
+        </div>
+        <h1 class="heading-display text-3xl text-nuit italic mb-3">Désabonnement effectué</h1>
+        <p class="text-slate-500 leading-relaxed mb-3 max-w-sm mx-auto">
+            Vous avez été retiré de notre liste de diffusion. Vous ne recevrez plus d'emails de notre part.
+        </p>
+        <p class="text-sm text-slate-400 mb-10">
+            Conformément au RGPD et à la réglementation APDP du Togo, votre demande a été traitée immédiatement.
+        </p>
+
+        <!-- Option de réabonnement -->
+        <div class="p-5 bg-creme rounded-2xl border border-amber/15 mb-8">
+            <p class="text-smt text-slate-600 font-medium mb-4">Vous avez changé d'avis ?</p>
+            <form class="flex gap-0" (ngSubmit)="resubscribe()">
+            <input type="email" [(ngModel)]="resubEmail" name="email"
+                placeholder="votre@email.com"
+                class="flex-1 px-4 py-3 border border-slate-200 rounded-l-xl text-smt focus:outline-none focus:ring-2 focus:ring-amber/30 focus:border-amber bg-white" />
+            <button type="submit" [disabled]="!resubEmail || resubbing()"
+                class="px-5 py-3 bg-amber text-white font-bold text-smt rounded-r-xl hover:bg-amber/90 transition-colors disabled:opacity-50">
+                @if (resubbing()) {
+                <span class="icon animate-spin" style="font-size:16px">progress_activity</span>
+                } @else {
+                Se réabonner
+                }
+            </button>
+            </form>
+            @if (resubSuccess()) {
+            <p class="text-green-600 text-sm font-bold mt-2 flex items-center gap-1">
+                <span class="icon" style="font-size:14px">check_circle</span>
+                Email de confirmation envoyé !
+            </p>
+            }
+        </div>
+
+        <a routerLink="/" class="btn btn-primary inline-flex">
+            <span class="icon" style="font-size:18px">home</span>
+            Retour à l'accueil
+        </a>
+        </div>
+    } @else {
+        <!-- Erreur -->
+        <div class="bg-white rounded-3xl p-14 shadow-xl border border-slate-100">
+        <div class="w-28 h-28 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-8">
+            <span class="icon text-red-400" style="font-size:56px">error</span>
+        </div>
+        <h1 class="heading-display text-3xl text-nuit italic mb-3">Lien invalide</h1>
+        <p class="text-slate-500 mb-8">Ce lien de désabonnement est invalide ou a déjà été utilisé.</p>
+        <a routerLink="/" class="btn btn-dark inline-flex">Retour à l'accueil</a>
+        </div>
+    }
+    </div>
+</div>

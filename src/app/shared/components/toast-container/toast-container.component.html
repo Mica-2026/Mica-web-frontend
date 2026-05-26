@@ -1,0 +1,16 @@
+<div class="fixed bottom-6 right-6 z-[9999] flex flex-col gap-3 w-80">
+    @for (toast of toastService.toasts(); track toast.id) {
+    <div
+        [@slideIn]
+        class="flex items-start gap-3 p-4 rounded-2xl shadow-panel border cursor-pointer select-none"
+        [ngClass]="toastClass(toast)"
+        (click)="toastService.remove(toast.id)"
+    >
+        <span class="icon flex-shrink-0 text-[22px]" [ngClass]="iconClass(toast)">
+        {{ toastIcon(toast) }}
+        </span>
+        <p class="text-smt font-medium leading-snug flex-1">{{ toast.message }}</p>
+        <span class="icon text-[16px] opacity-40 flex-shrink-0 mt-0.5">close</span>
+    </div>
+    }
+</div>
